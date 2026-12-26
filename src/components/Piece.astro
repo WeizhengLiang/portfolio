@@ -22,7 +22,7 @@ const { piece: p } = Astro.props as { piece: Piece }
   {p.link && <a class="go" href={p.link[1]}>{p.link[0]}</a>}
 </article>
 <style>
-  article{display:grid;gap:22px;scroll-margin-top:32px}header{display:grid;gap:6px}h3{font-size:clamp(25px,2.900vw,38px)}
+  article{display:grid;gap:22px;scroll-margin-top:32px}header{display:grid;gap:6px}header p{max-width:none}h3{font-size:clamp(25px,2.900vw,38px)}
   .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(48px,1.500fr) minmax(0,7fr);grid-template-rows:1fr 1fr auto;gap:0 0}
   h4{margin:0;font:inherit;font-weight:700}.w{align-self:start;border-top:14px solid #8fd3ff;padding-top:12px}.d{grid-row:2;align-self:end;border-bottom:14px solid var(--design);padding-bottom:12px}
   svg{grid-column:2;grid-row:1/3;width:100%;height:100%}path{fill:none;stroke-width:14;vector-effect:non-scaling-stroke}.lw{stroke:#8fd3ff}.ld{stroke:var(--design)}

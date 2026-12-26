@@ -67,7 +67,7 @@
     .toy{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
     .world{grid-column:1}.detail{grid-column:2}fieldset{grid-row:1;grid-template-rows:auto}
     legend{font-size:16px;min-height:50px}label{padding:8px 10px;font-size:16px;min-height:66px}
-    .mark{grid-column:1/-1;grid-row:2;justify-self:center;margin:120px 0 64px}.me{width:66px;height:121px;margin-left:-33px}
+    .mark{grid-column:1/-1;grid-row:2;justify-self:center;margin:120px 0 88px}.me{width:66px;height:121px;margin-left:-33px}
     .result{grid-column:1/-1;grid-row:3;padding:0;min-height:176px;align-content:start;justify-items:center;text-align:center;font-size:19px}button{justify-self:center}
   }
 </style>
