@@ -35,7 +35,6 @@ ul,dl,dd,fieldset{margin:0;padding:0;border:0;list-style:none}
 @media(prefers-reduced-motion:no-preference){
   .walk .la{animation:sw .4s infinite alternate ease-in-out}.walk .lb{animation:sw .4s infinite alternate-reverse ease-in-out}
   .bump .arm{animation:reach 1.100s both}.bump .you{animation:you 1.100s both}.bump .pow{animation:pow 1.100s both}
-  @view-transition{navigation:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bump .arm{rotate:-84deg}.bump .you,.bump .pow{opacity:1}}
 @keyframes sw{from{rotate:-24deg}to{rotate:24deg}}

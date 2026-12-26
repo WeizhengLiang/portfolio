@@ -21,8 +21,10 @@ for (const path of pages) {
   }
 }
 test('the figure walks the chosen line, then the route opens', async ({ page }) => {
+  const errors: string[] = []; page.on('pageerror', e => errors.push(e.message))
   await page.goto('/'); await page.getByRole('list', { name: 'What do you want to see?' }).getByRole('link', { name: 'Game design' }).click()
   await expect(page).toHaveURL(/\/design\/$/)
+  await page.locator('.home').click(); await expect(page).toHaveURL(/:4321\/$/); expect(errors).toEqual([])
 })
 test('routes work without JavaScript', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage(); await page.goto('/')
