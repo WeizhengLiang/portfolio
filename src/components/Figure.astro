@@ -1,0 +1,5 @@
+---
+import { figure } from '../lib/art'
+const { id, class: cls = '' } = Astro.props
+---
+<div class:list={['me', cls]} id={id} aria-hidden="true" set:html={figure} />

@@ -1,0 +1,5 @@
+{
+  "engineering": ["dance.sequencer", "dance.timing", "dance.jumps", "dance.editor", "dance.practice", "doodle.effects", "doodle.playtest", "doodle.display", "doodle.client", "doodle.recovery", "doodle.timer", "doodle.tally", "doodle.drawing", "horror.search", "masterworks.turns", "masterworks.previews", "masterworks.preview-api", "masterworks.replay", "masterworks.autosave", "masterworks.linux", "prime-engine.path", "prime-engine.physics", "stars.camera", "stars.pipeline"],
+  "design": ["dance.interaction", "dance.rehearsal", "stars.dialogue", "dungball.growth", "dungball.rank", "doodle.tutorial", "doodle.highlights", "final-spark.lab", "final-spark.sequencer", "horror.game-design", "masterworks.dodge", "masterworks.warning"],
+  "ai": ["moh-player.training", "horror.search", "masterworks.regression", "masterworks.benchmark", "masterworks.grader", "masterworks.metrics", "masterworks.scanner", "masterworks.evaluation", "agent-kit.automation", "agent-kit.reviewer", "agent-kit.checks"]
+}

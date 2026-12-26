@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro'
+import Crossing from '../components/Crossing.svelte'
+import Everything from '../components/Everything.astro'
+import FocusLine from '../components/FocusLine.astro'
+import Piece from '../components/Piece.astro'
+import Todo from '../components/Todo.astro'
+import Turn from '../components/Turn.astro'
+import { beliefs, pieces, tests } from '../data/design'
+import { figure } from '../lib/art'
+const items = pieces.map(({ id, name, world, detail, cross }) => ({ id, name, world, detail, cross }))
+---
+<Base route="design" title="Game design, Weizheng Liang" description="A good idea stands where two lines cross: one comes down from the world, the other comes up from the details. Then it gets tested.">
+  <div class="route">
+    <FocusLine />
+    <section class="hero">
+      <h1>A good idea stands where two lines cross</h1>
+      <p class="lead">One line comes down from the world: what do the story and the place allow? The other comes up from the details: what do the characters and mechanics already do? I keep the idea that passes both. Then I test it.</p>
+      <Crossing client:load items={items} figure={figure} />
+    </section>
+    <section>
+      <h2 data-stop>Three pieces, line by line</h2>
+      <div class="pieces">{pieces.filter(p => p.lead).map(p => <Piece piece={p} />)}</div>
+    </section>
+    <section>
+      <h2 data-stop>What I believe, and where I built it</h2>
+      <dl class="beliefs">{beliefs.map(b => <div><dt class="wide">{b.say}</dt><dd>{b.because}</dd><dd>{b.todo ? <Todo id={b.todo} /> : <><b>{b.where}</b> {b.proof}</>}</dd></div>)}</dl>
+    </section>
+    <section>
+      <h2 data-stop>Then I test it</h2>
+      <ol class="tests">{tests.map(t => <li><h3>{t.ask}</h3><div><p><b>{t.where}</b> {t.did}</p>{t.todo && <Todo id={t.todo} />}</div></li>)}<li><h3>And the rest</h3><div><Todo id="playtest-log" /></div></li></ol>
+    </section>
+    <section>
+      <h2 data-stop>Everything on this line</h2>
+      <Everything route="design" />
+    </section>
+    <Turn from="design" />
+  </div>
+</Base>
+<style>
+  .route{--gutter:112px;position:relative}
+  .route>:global(section){padding:clamp(56px,7vw,100px) var(--side) 0 max(var(--gutter),var(--side))}
+  .route>:global(section#turn){padding-bottom:clamp(56px,8vw,110px)}
+  .route>:global(section.hero){background:var(--floor);color:#fff;display:grid;gap:clamp(20px,2.600vw,32px);padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(72px,8vw,110px)}
+  h1{max-width:22ch;font-size:clamp(33px,4.900vw,70px)}.hero .lead{max-width:52ch}
+  .pieces{display:grid;gap:clamp(64px,8vw,116px);margin-top:36px}
+  .beliefs{display:grid;margin-top:28px}.beliefs>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.500fr) minmax(0,4.500fr);gap:10px clamp(20px,3vw,44px);padding:26px 0;border-top:1px solid var(--rule);align-items:start}
+  .beliefs dt{font-weight:800;font-stretch:115%;font-size:clamp(23px,2.500vw,33px)}b{display:block}
+  .tests{list-style:none;margin:28px 0 0;padding:0}.tests li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(20px,4vw,56px);padding:26px 0;border-top:1px solid var(--rule)}
+  .tests li>div{display:grid;gap:16px}
+  @media(max-width:900px){.route{--gutter:46px}.beliefs>div,.tests li{grid-template-columns:minmax(0,1fr)}.route>:global(section){padding-right:18px}}
+</style>

@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../layouts/Base.astro'
+import Figure from '../components/Figure.astro'
+import Todo from '../components/Todo.astro'
+import me from '../assets/me.jpg'
+import { prop, tape } from '../lib/art'
+import { routes } from '../data/site'
+const hex = { engineering: '#ff8038', design: '#57d9b0', ai: '#c3a8ff' }
+// Corner points of each tape line, in percent of the floor. The last point meets the column below.
+const lines = { engineering: [[50, 34], [16.67, 58], [16.67, 100]], design: [[50, 34], [50, 100]], ai: [[50, 34], [83.33, 58], [83.33, 100]] }
+---
+<Base title="Weizheng Liang, gameplay programmer and technical designer" description="Weizheng Liang programs gameplay and builds tools for designers. Follow the engineering, game design or AI line through the same projects.">
+  <section class="wall">
+    <h1>Weizheng Liang</h1>
+    <p class="lead">I program gameplay, and I build the tools that designers and choreographers use to shape it.</p>
+    <p class="ask wide" id="ask">What do you want to see?</p>
+  </section>
+  <div class="floor" id="floor">
+    <svg class="seams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M34 0L0 74M42 0L25 100M58 0L75 100M66 0L100 74M22 0L-30 100M78 0L130 100"/></svg>
+    <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {routes.map(r => <polyline class={`route-${r.id}`} data-line={r.id} points={lines[r.id].map(p => p.join(',')).join(' ')} />)}
+    </svg>
+    <Figure id="me" />
+    <ul aria-labelledby="ask">
+      {routes.map(r => <li><a class={`mark route-${r.id}`} data-route={r.id} href={`/${r.id}/`}><Fragment set:html={prop(r.id) + tape(hex[r.id])} /><span class="wide">{r.name}</span></a></li>)}
+    </ul>
+  </div>
+  <section class="first" aria-label="The three routes">
+    {routes.map(r => (
+      <article class={`route-${r.id}`}>
+        <h2>{r.name}</h2>
+        <p class="lead">{r.find}</p>
+        <p><span class="quiet">{r.where}</span><br />{r.best}</p>
+        <a class="go" href={`/${r.id}/`}>Follow the {r.id === 'ai' ? 'AI' : r.name.toLowerCase()} line</a>
+      </article>
+    ))}
+  </section>
+  <section class="about" id="about">
+    <Image src={me} alt="Weizheng smiling by the water, with the Statue of Liberty far behind" widths={[360, 640]} sizes="(max-width: 820px) 90vw, 440px" />
+    <div>
+      <h2>Off the floor</h2>
+      <Todo id="bio" />
+      <p>I study game design and development at USC, and I graduate in May 2028. Before that I studied computer science at Rutgers.</p>
+      <p>I’ve played League of Legends since about 2013, these days mostly ARAM: Mayhem, and Teamfight Tactics since it came out.</p>
+    </div>
+  </section>
+</Base>
+<script>
+  import { animate } from 'motion/mini'
+  // The figure walks along the chosen line, then the page opens. Without JavaScript these are plain links.
+  const floor = document.getElementById('floor')!, me = document.getElementById('me')!
+  const still = matchMedia('(prefers-reduced-motion: reduce)')
+  const points = (id: string) => floor.querySelector(`[data-line=${id}]`)!.getAttribute('points')!.split(' ').map(p => p.split(',').map(Number)).map(([x, y]) => [x / 100 * floor.clientWidth, y / 100 * floor.clientHeight])
+  let leaving = false
+  floor.addEventListener('click', e => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-route]')
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still.matches) return
+    e.preventDefault(); if (leaving) return; leaving = true
+    const path = points(a.dataset.route!), [start] = path, last = path.length - 1
+    path[last] = [path[last][0], floor.clientHeight * 0.8]
+    const leg = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1])), total = leg.reduce((a, b) => a + b, 0)
+    let sum = 0; const times = [0, ...leg.map(l => (sum += l) / total)]
+    const face = path[1][0] < start[0] - 4 ? -1 : 1
+    me.classList.add('walk')
+    animate(me, { transform: path.map(p => `translate(${p[0] - start[0]}px,${p[1] - start[1]}px) scaleX(${face})`) }, { times, duration: Math.min(0.8, 0.35 + total / 1400), ease: 'linear' }).then(() => { location.href = a.href })
+  })
+  addEventListener('pageshow', e => { if (e.persisted) location.reload() })
+</script>
+<style>
+  .wall{background:var(--wall);color:var(--on-wall);text-align:center;display:grid;justify-items:center;gap:18px;padding:clamp(28px,5vh,56px) var(--side) clamp(40px,6vh,64px)}
+  .wall .lead{text-wrap:balance;max-width:58ch}
+  h1{font-stretch:150%;font-size:clamp(35px,6.400vw,92px)}
+  .ask{font-weight:850;font-stretch:125%;font-size:clamp(21px,2.500vw,32px);margin-top:clamp(10px,3vh,32px)}
+  .floor{position:relative;height:clamp(400px,52vh,520px);background:var(--floor);color:#fff}
+  .floor svg.seams,.floor svg.lines{position:absolute;inset:0;width:100%;height:100%}
+  .seams path{stroke:var(--seam);stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+  .lines polyline{fill:none;stroke:var(--r);stroke-width:16;vector-effect:non-scaling-stroke;stroke-linejoin:bevel;transition:opacity .15s}
+  .floor:has([data-route=engineering]:is(:hover,:focus-visible)) polyline:not([data-line=engineering]),
+  .floor:has([data-route=design]:is(:hover,:focus-visible)) polyline:not([data-line=design]),
+  .floor:has([data-route=ai]:is(:hover,:focus-visible)) polyline:not([data-line=ai]){opacity:.28}
+  .floor :global(#me){position:absolute;left:50%;top:34%;margin:-116px 0 0 -33px;z-index:3}
+  li{position:absolute;top:80%;width:33.330%}li:nth-child(2){left:33.330%}li:nth-child(3){left:66.670%}
+  .mark{position:absolute;left:50%;bottom:-64px;width:230px;height:190px;margin-left:-115px;color:#fff;text-decoration:none;text-align:center;z-index:2}
+  .mark :global(.prop){position:absolute;left:14px;bottom:52px;height:128px;overflow:visible;transform-origin:50% 100%;transition:transform .18s}
+  .mark:is(:hover,:focus-visible) :global(.prop){transform:scale(1.080)}
+  .mark :global(.tape){position:absolute;left:87px;bottom:51px;width:56px;height:26px;overflow:visible}
+  .mark span{position:absolute;inset:auto 0 0;font-weight:850;font-stretch:125%;font-size:23px;line-height:1;padding:7px 0;background:var(--floor)}
+  .mark:hover span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+  .first{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:clamp(48px,7vw,96px)}
+  .first article{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:14px;align-content:start;justify-items:center;text-align:center;padding:84px clamp(18px,2.600vw,44px) 0}
+  .first article::before{content:"";position:absolute;top:0;left:calc(50% - 8px);width:16px;height:60px;background:var(--r)}
+  .first h2{font-size:clamp(26px,2.700vw,36px)}.first p{max-width:34ch}.first .go{justify-self:center;color:var(--link)}
+  .about{padding:clamp(48px,7vw,96px) var(--side);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,88px);align-items:center;border-top:1px solid var(--rule)}
+  .about img{width:100%;height:auto;display:block}.about div{display:grid;gap:18px}
+  @media(max-width:820px){
+    .floor{height:372px}.floor :global(#me){width:52px;height:95px;margin:-91px 0 0 -26px}
+    .lines polyline{stroke-width:11}
+    .mark{width:118px;margin-left:-59px;height:138px;bottom:-54px}.mark :global(.prop){height:82px;left:2px;bottom:48px}.mark :global(.tape){left:38px;bottom:46px;width:42px;height:20px}
+    .mark span{font-size:14px;font-stretch:112%;padding:6px 0}
+    .first{grid-template-columns:minmax(0,1fr);gap:44px;padding:44px var(--side) 56px}.first article{grid-row:auto;grid-template-rows:none;text-align:left;justify-items:start;padding:0 0 0 30px}.first article::before{left:0;width:11px;height:100%}
+    .first .go{justify-self:start}.first p{max-width:52ch}.about{grid-template-columns:minmax(0,1fr)}
+  }
+</style>

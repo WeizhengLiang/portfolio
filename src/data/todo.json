@@ -1,0 +1,14 @@
+[
+  { "id": "footage-dance", "kind": "media", "title": "Footage of All Good Things", "ask": "Ten seconds of a player and the screen at the Expo." },
+  { "id": "footage-stars", "kind": "media", "title": "Footage of Fly Me 2 the Stars", "ask": "Ten seconds of the photo mode while the exposure changes." },
+  { "id": "footage-doodle", "kind": "media", "title": "Footage of Doodle Cards", "ask": "Ten seconds of the first deal, with the shared screen and one phone." },
+  { "id": "footage-lab", "kind": "media", "title": "Footage of the design lab", "ask": "Ten seconds: change the sheet, reload, replay the battle." },
+  { "id": "test-dance", "kind": "words", "title": "Playtest notes", "ask": "What did players do at the Expo, and what changed after it?" },
+  { "id": "test-stars", "kind": "words", "title": "Playtest notes", "ask": "Who tried it, where did they get stuck, and what changed?" },
+  { "id": "test-doodle", "kind": "words", "title": "Playtest notes", "ask": "Did new players follow the first card? What changed?" },
+  { "id": "test-warning", "kind": "words", "title": "How we found the problem", "ask": "Who missed the old warning, and how did we notice?" },
+  { "id": "proof-pattern", "kind": "words", "title": "Proof from a project", "ask": "Which project broke a pattern that players had learned?" },
+  { "id": "proof-why", "kind": "words", "title": "Proof from a project", "ask": "Where did saying the reason change how players took a choice?" },
+  { "id": "playtest-log", "kind": "words", "title": "More playtests", "ask": "For each one: what we asked, what players did, what changed." },
+  { "id": "bio", "kind": "words", "title": "How I got here", "ask": "Two or three sentences in my own words." }
+]

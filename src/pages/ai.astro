@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'
+import Everything from '../components/Everything.astro'
+import FocusLine from '../components/FocusLine.astro'
+import Turn from '../components/Turn.astro'
+import { routes } from '../data/site'
+const r = routes.find(r => r.id === 'ai')!
+---
+<Base route="ai" title={`${r.name}, Weizheng Liang`} description={r.find}>
+  <div class="route">
+    <FocusLine />
+    <section class="hero"><h1>{r.title}</h1><p class="lead">{r.find}</p></section>
+    <section><h2>Everything on this line</h2><Everything route="ai" stop /></section>
+    <Turn from="ai" />
+  </div>
+</Base>
+<style>
+  .route{--gutter:112px;position:relative}
+  .route>:global(section){padding:clamp(56px,7vw,100px) var(--side) 0 max(var(--gutter),var(--side))}
+  .route>:global(section#turn){padding-bottom:clamp(56px,8vw,110px)}
+  .route>:global(section.hero){background:var(--floor);color:#fff;display:grid;gap:22px;padding-bottom:clamp(56px,7vw,96px)}
+  h1{max-width:17ch}h2{margin-bottom:28px}
+  @media(max-width:900px){.route{--gutter:46px}.route>:global(section){padding-right:18px}}
+</style>

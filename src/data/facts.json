@@ -1,0 +1,757 @@
+[
+ {
+  "id": "agent-kit.automation",
+  "project": "Agent Kit",
+  "role": "Creator & Developer",
+  "date": "Python",
+  "link": {
+   "label": "GitHub",
+   "url": "https://github.com/WeizhengLiang/agent-kit"
+  },
+  "part": "mine",
+  "skills": [
+   "Python",
+   "Claude Code",
+   "Codex",
+   "GitHub",
+   "GitHub Actions"
+  ],
+  "text": "Created a Python toolkit that takes a GitHub issue through implementation, review and CI with Claude Code and Codex. Used it on two personal projects."
+ },
+ {
+  "id": "agent-kit.reviewer",
+  "project": "Agent Kit",
+  "role": "Creator & Developer",
+  "date": "Python",
+  "link": {
+   "label": "GitHub",
+   "url": "https://github.com/WeizhengLiang/agent-kit"
+  },
+  "part": "mine",
+  "skills": [
+   "Python",
+   "Agent evaluation"
+  ],
+  "text": "Wrote a harness that gives **AI reviewers** both clean patches and patches with known defects. It records which changes they block and which rule they cite."
+ },
+ {
+  "id": "agent-kit.checks",
+  "project": "Agent Kit",
+  "role": "Creator & Developer",
+  "date": "Python",
+  "link": {
+   "label": "GitHub",
+   "url": "https://github.com/WeizhengLiang/agent-kit"
+  },
+  "part": "mine",
+  "skills": [
+   "Python",
+   "Git",
+   "GitHub"
+  ],
+  "text": "Kept advisory comments from blocking merges. Limited automated fixes to two rounds, and checked that nothing unreviewed was merged except updates from main."
+ },
+ {
+  "id": "dance.sequencer",
+  "project": "All Good Things",
+  "role": "Gameplay Tools Programmer",
+  "date": "USC thesis team · Sep 2025 – Apr 2026",
+  "link": {
+   "label": "Team page",
+   "url": "https://www.linkedin.com/company/all-good-things-scheherazadegames"
+  },
+  "part": "mine",
+  "skills": [
+   "Unity",
+   "C#"
+  ],
+  "text": "Proposed and built a **Unity sequencer** in C# for a webcam dance game. It coordinated poses, animation, dialogue and music across an expo show of **402 steps in 66 rounds**."
+ },
+ {
+  "id": "dance.timing",
+  "project": "All Good Things",
+  "role": "Gameplay Tools Programmer",
+  "date": "USC thesis team · Sep 2025 – Apr 2026",
+  "link": {
+   "label": "Team page",
+   "url": "https://www.linkedin.com/company/all-good-things-scheherazadegames"
+  },
+  "part": "mine",
+  "skills": [
+   "Wwise",
+   "Pose input"
+  ],
+  "text": "Separated pose detection from Wwise beat timing in rounds that wait for a pose. Players could relax as soon as the camera recognized it, and the next move still started on beat."
+ },
+ {
+  "id": "dance.jumps",
+  "project": "All Good Things",
+  "role": "Gameplay Tools Programmer",
+  "date": "USC thesis team · Sep 2025 – Apr 2026",
+  "link": {
+   "label": "Team page",
+   "url": "https://www.linkedin.com/company/all-good-things-scheherazadegames"
+  },
+  "part": "mine",
+  "skills": [
+   "Unity",
+   "C#",
+   "Designer tools"
+  ],
+  "text": "Worked with choreographers on a Unity tool to **jump to any step** in Play Mode. Each jump canceled pending cues and restored the stage area, music intensity and starting pose from the choreography."
+ },
+ {
+  "id": "dance.practice",
+  "project": "All Good Things",
+  "role": "Gameplay Tools Programmer",
+  "date": "USC thesis team · Sep 2025 – Apr 2026",
+  "link": {
+   "label": "Team page",
+   "url": "https://www.linkedin.com/company/all-good-things-scheherazadegames"
+  },
+  "part": "mine",
+  "skills": [
+   "Gameplay programming"
+  ],
+  "text": "Built the first practice loop by reusing the jump logic, so players who missed a pose could try again. The team extended it with a skip-ahead and used it in five sections."
+ },
+ {
+  "id": "dance.award",
+  "project": "All Good Things",
+  "role": "Gameplay Tools Programmer",
+  "date": "USC thesis team · Sep 2025 – Apr 2026",
+  "link": {
+   "label": "Team page",
+   "url": "https://www.linkedin.com/company/all-good-things-scheherazadegames"
+  },
+  "part": "team",
+  "skills": [],
+  "text": "Team award  ·  Audience Choice for Experimental Design, USC Games Expo 2026"
+ },
+ {
+  "id": "dance.interaction",
+  "project": "All Good Things",
+  "role": "Gameplay Tools Programmer",
+  "date": "USC thesis team · Sep 2025 – Apr 2026",
+  "link": {
+   "label": "Team page",
+   "url": "https://www.linkedin.com/company/all-good-things-scheherazadegames"
+  },
+  "part": "mine",
+  "skills": [
+   "Unity",
+   "Pose input"
+  ],
+  "text": "Proposed and built the **Unity sequencer** for a webcam dance game. A player can release a pose as soon as the camera recognizes it while the music sets the pace of the next move."
+ },
+ {
+  "id": "dance.rehearsal",
+  "project": "All Good Things",
+  "role": "Gameplay Tools Programmer",
+  "date": "USC thesis team · Sep 2025 – Apr 2026",
+  "link": {
+   "label": "Team page",
+   "url": "https://www.linkedin.com/company/all-good-things-scheherazadegames"
+  },
+  "part": "mine",
+  "skills": [
+   "Unity",
+   "Excel",
+   "Game design",
+   "Designer tools"
+  ],
+  "text": "Built the first practice loop, which returns players to a missed move. Worked with choreographers on tools to edit timing in a spreadsheet and test any of **402 steps** in Unity."
+ },
+ {
+  "id": "dance.editor",
+  "project": "All Good Things",
+  "role": "Gameplay Tools Programmer",
+  "date": "USC thesis team · Sep 2025 – Apr 2026",
+  "link": {
+   "label": "Team page",
+   "url": "https://www.linkedin.com/company/all-good-things-scheherazadegames"
+  },
+  "part": "mine",
+  "skills": [
+   "Unity",
+   "Excel",
+   "Designer tools"
+  ],
+  "text": "Worked with choreographers on CSV import and export between spreadsheets and Unity, and built a tool to jump to any of **402 steps** to test a move against the music."
+ },
+ {
+  "id": "doodle.playtest",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "TypeScript",
+   "Testing"
+  ],
+  "text": "Extended the team's developer toolbar for a drawing game played on phones, with mock data for **two to six players** and a visual stress test of up to 200 battle cards."
+ },
+ {
+  "id": "doodle.effects",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "TypeScript",
+   "Performance"
+  ],
+  "text": "Reclaimed pooled projectiles when animations stopped early and redrew trails every third frame, with a final update at the point of impact."
+ },
+ {
+  "id": "doodle.tutorial",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "Game design",
+   "Onboarding design"
+  ],
+  "text": "Designed the first deal to **teach players where to look**. A card travels from the shared display to each phone, where a tap flips it over. Later rounds use a short reminder."
+ },
+ {
+  "id": "doodle.display",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "Svelte",
+   "WebSockets"
+  ],
+  "text": "Created the first version of the shared display in Svelte and led its development. Added a rejoin flow that shows returning players whether they had voted."
+ },
+ {
+  "id": "doodle.highlights",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "Game design"
+  ],
+  "text": "Weighted lead changes and rank shifts so a comeback could win **Play of the Game** over a larger point gain."
+ },
+ {
+  "id": "doodle.simulator",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "Testing",
+   "Designer tools"
+  ],
+  "text": "Extended the team's developer toolbar with mock data for two to six players and a visual stress test of up to 200 battle cards."
+ },
+ {
+  "id": "doodle.client",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "Svelte",
+   "TypeScript"
+  ],
+  "text": "Split client state for a multiplayer drawing game into nine Svelte modules behind one API, and loaded 24 phone and display screens on demand."
+ },
+ {
+  "id": "doodle.recovery",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "TypeScript",
+   "Bun",
+   "WebSockets"
+  ],
+  "text": "Built the **rejoin protocol** on top of the team's WebSocket reconnect, in TypeScript and Bun. Returning players could see whether they had voted, while the shared screen restored drawings and battle events."
+ },
+ {
+  "id": "doodle.timer",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "TypeScript",
+   "Testing"
+  ],
+  "text": "Fixed a timer bug that could advance the round repeatedly after a battle. Wrote **130 tests** for disconnects, rejoins, screen refreshes and mid-game exits."
+ },
+ {
+  "id": "doodle.tally",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "TypeScript",
+   "Performance"
+  ],
+  "text": "Replaced a nested vote count with a single pass, and cached the drawings sent to reconnecting players."
+ },
+ {
+  "id": "doodle.drawing",
+  "project": "Doodle Cards",
+  "role": "Technical Director",
+  "date": "Feb 2026 – May 2026",
+  "link": {
+   "label": "Game overview",
+   "url": "https://www.asa-games.com/doodle-cards/"
+  },
+  "part": "mine",
+  "skills": [
+   "TypeScript",
+   "Performance"
+  ],
+  "text": "Moved undo history on four drawing surfaces to OffscreenCanvas snapshots, which removed a full pixel read per stroke, and made PNG export asynchronous."
+ },
+ {
+  "id": "dungball.growth",
+  "project": "Dungball Domination",
+  "role": "Gameplay Programmer",
+  "date": "Ludum Dare 56 · Oct 2024",
+  "link": {
+   "label": "Game page",
+   "url": "https://ldjam.com/events/ludum-dare/56/dungball-domination"
+  },
+  "part": "mine",
+  "skills": [
+   "User feedback",
+   "Game design",
+   "Unity",
+   "C#"
+  ],
+  "text": "A player asked for a ball that grows. Within a week I changed the rules: **the ball grows when it collects dung and shrinks as it rolls**."
+ },
+ {
+  "id": "dungball.rank",
+  "project": "Dungball Domination",
+  "role": "Gameplay Programmer",
+  "date": "Ludum Dare 56 · Oct 2024",
+  "link": {
+   "label": "Game page",
+   "url": "https://ldjam.com/events/ludum-dare/56/dungball-domination"
+  },
+  "part": "team",
+  "skills": [
+   "Teamwork"
+  ],
+  "text": "Placed **67th for Humor** among 1,478 games in a 72-hour jam, with a team of 10."
+ },
+ {
+  "id": "final-spark.lab",
+  "project": "Final Spark",
+  "role": "Technical Director",
+  "date": "MFA thesis · May 2026 – Present",
+  "link": {
+   "label": "Web prototype",
+   "url": "https://final-spark-games.github.io/Summer-Prototype/"
+  },
+  "part": "mine",
+  "skills": [
+   "Unity",
+   "C#",
+   "Designer tools",
+   "Google Sheets",
+   "Game design"
+  ],
+  "text": "Built a **design lab** in Unity for the first card-battler version. Designers could edit a Google Sheet, reload it in place and replay the same battle to compare."
+ },
+ {
+  "id": "final-spark.sequencer",
+  "project": "Final Spark",
+  "role": "Technical Director",
+  "date": "MFA thesis · May 2026 – Present",
+  "link": {
+   "label": "Web prototype",
+   "url": "https://final-spark-games.github.io/Summer-Prototype/"
+  },
+  "part": "mine",
+  "skills": [
+   "JavaScript",
+   "Designer tools",
+   "Game design"
+  ],
+  "text": "Built a drag-and-drop editor so designers could order fights and rewards **without code**."
+ },
+ {
+  "id": "horror.search",
+  "project": "Masterworks of Horror",
+  "role": "Technical Designer",
+  "date": "USC Advanced Games Project · Jan 2026 – Oct 2026",
+  "link": {
+   "label": "Game",
+   "url": "https://masterworks-of-horror.itch.io/masterworks-of-horror-the-prologue"
+  },
+  "part": "mine",
+  "skills": [
+   "Game AI"
+  ],
+  "text": "Added **two-play lookahead search** to the hardest bots. They can play a weaker card first to set up a stronger combination."
+ },
+ {
+  "id": "horror.invitation",
+  "project": "Masterworks of Horror",
+  "role": "Technical Designer",
+  "date": "USC Advanced Games Project · Jan 2026 – Oct 2026",
+  "link": {
+   "label": "Game",
+   "url": "https://masterworks-of-horror.itch.io/masterworks-of-horror-the-prologue"
+  },
+  "part": "team",
+  "skills": [],
+  "text": "Invited to demo the game’s AI opponent at the **2026 IEEE Conference on Games**."
+ },
+ {
+  "id": "horror.game-design",
+  "project": "Masterworks of Horror",
+  "role": "Technical Designer",
+  "date": "USC Advanced Games Project · Jan 2026 – Oct 2026",
+  "link": {
+   "label": "Game",
+   "url": "https://masterworks-of-horror.itch.io/masterworks-of-horror-the-prologue"
+  },
+  "part": "shared",
+  "skills": [
+   "Unity",
+   "Game design",
+   "Game AI",
+   "Onboarding design"
+  ],
+  "text": "Co-designed cards and built part of the tutorial for a 1v1 Unity game. Added haptic feedback, made replays reproduce matches reliably, and gave the hardest bots **two-play lookahead** to plan combos."
+ },
+ {
+  "id": "masterworks.turns",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "C#",
+   ".NET 8",
+   "Gameplay programming"
+  ],
+  "text": "Implemented turn order, movement and card effects for a hex-grid RPG in C# and .NET. Players and AI opponents use the same targeting and cost rules."
+ },
+ {
+  "id": "masterworks.previews",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Godot",
+   "C#",
+   "Gameplay programming"
+  ],
+  "text": "Simulated each card on a copy of the battle. The Godot preview showed damage, movement and costs without changing the live encounter."
+ },
+ {
+  "id": "masterworks.dodge",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Game design"
+  ],
+  "text": "Extended the enemy-intent system so that enemies keep their planned target. **Stepping out of reach forces a miss**, even if another hero is nearby."
+ },
+ {
+  "id": "masterworks.warning",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Game design",
+   "User feedback",
+   "Godot"
+  ],
+  "text": "Reworked attack warnings that players could miss. Moved a thicker red outline inside the yellow selection ring to show both the threat and the selected hero on one hex."
+ },
+ {
+  "id": "masterworks.preview-api",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Godot",
+   "C#",
+   "API design"
+  ],
+  "text": "Connected Godot to the C# simulation through a read-only API. Players could preview a card’s damage and movement without changing the battle."
+ },
+ {
+  "id": "masterworks.replay",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "C#",
+   "Deterministic replay"
+  ],
+  "text": "Cut a test battle save from 61,909 to 13,180 bytes **(79% smaller)** by storing the authored setup, random seed and inputs instead of battle state. Checked the state after each replayed action."
+ },
+ {
+  "id": "masterworks.autosave",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "C#",
+   ".NET 8",
+   "Performance",
+   "Multithreading"
+  ],
+  "text": "Moved autosave writes to a worker thread in .NET 8. Across 1,500 samples in a reference battle, autosave took **0.86 ms at p99** on the game thread, excluding disk I/O."
+ },
+ {
+  "id": "masterworks.regression",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Python",
+   "Git",
+   "Agent evaluation",
+   "Testing"
+  ],
+  "text": "Built a Python regression suite for coding agents. Each trial starts from the code before a past merged change, in an isolated Git worktree, and checks the patch against new and existing tests."
+ },
+ {
+  "id": "masterworks.benchmark",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Python",
+   "Agent evaluation"
+  ],
+  "text": "Turned past merged changes into **Python benchmarks for LLM coding agents**. Each task pairs the earlier revision with a test that fails there and passes on the known change."
+ },
+ {
+  "id": "masterworks.grader",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Python",
+   "Git",
+   "Agent evaluation"
+  ],
+  "text": "Ran each attempt in a fresh Git worktree. An independent grader applied the reference tests, so a patch could pass AI review and still fail for breaking existing behavior."
+ },
+ {
+  "id": "masterworks.metrics",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Python",
+   "Agent evaluation"
+  ],
+  "text": "Tracked first-attempt success (pass@1), three-run reliability (pass^3), token use and runtime. Fixed a reporting bug where a malformed retry record could hide a missing trial."
+ },
+ {
+  "id": "masterworks.scanner",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Python",
+   "Claude Code",
+   "Agent evaluation"
+  ],
+  "text": "Paired **26 rules** for command mistakes with a Claude transcript scanner that flags skipped reviews and unsupported claims. Required a line number and quotation for each finding and capped spending."
+ },
+ {
+  "id": "masterworks.evaluation",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Python",
+   "Agent evaluation",
+   "Testing"
+  ],
+  "text": "Built a checker that reports precision and recall by error category and agreement across repeated scans. Covered the evaluation tools with **329 tests** across seven Python suites."
+ },
+ {
+  "id": "masterworks.linux",
+  "project": "Masterworks Studios",
+  "role": "Co-founder & Technical Designer",
+  "date": "Austin, TX · Jul 2026 – Dec 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "C#",
+   "Linux"
+  ],
+  "text": "Ran the studio’s C# combat simulation on **Linux** and used it to test turn-based encounters outside Godot."
+ },
+ {
+  "id": "moh-player.training",
+  "project": "Game-playing AI for Masterworks of Horror",
+  "role": "Machine Learning",
+  "date": "Oct 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Python",
+   "Reinforcement learning",
+   "Model training",
+   "Linux",
+   "Game AI"
+  ],
+  "text": "Trained an AI to play a 1v1 card game with behavior cloning and reinforcement learning (PPO). Its win rate against the game's hardest bot rose from **26.5% to 45.4%** over 392 test matches."
+ },
+ {
+  "id": "prime-engine.path",
+  "project": "Prime Engine extension",
+  "role": "Engine Programmer",
+  "date": "USC Game Engine course · Sep 2025 – Nov 2025",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "C++",
+   "A* pathfinding",
+   "Game AI",
+   "Data structures",
+   "Engine programming"
+  ],
+  "text": "Added **A* pathfinding in C++** to a course engine. Soldiers search a navmesh of 1,600 triangles, go around obstacles and follow a smoothed path."
+ },
+ {
+  "id": "prime-engine.physics",
+  "project": "Prime Engine extension",
+  "role": "Engine Programmer",
+  "date": "USC Game Engine course · Sep 2025 – Nov 2025",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "C++",
+   "Physics",
+   "Rendering",
+   "Engine programming"
+  ],
+  "text": "Wrote gravity, sphere-to-box collision and camera culling, with debug lines to check each one in the scene."
+ },
+ {
+  "id": "stars.camera",
+  "project": "Fly Me 2 the Stars",
+  "role": "Technical Designer",
+  "date": "USC · Team of 2 · Feb 2026 – May 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Unreal Engine 5",
+   "C++",
+   "Blueprints",
+   "Gameplay programming"
+  ],
+  "text": "Built a photo mode in **Unreal Engine 5 with C++ and Blueprints** for a space exploration story. Adjusting the exposure reveals hidden objects, and each photo records the discovery it shows."
+ },
+ {
+  "id": "stars.dialogue",
+  "project": "Fly Me 2 the Stars",
+  "role": "Technical Designer",
+  "date": "USC · Team of 2 · Feb 2026 – May 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Unreal Engine 5",
+   "C++",
+   "Game design",
+   "Narrative systems"
+  ],
+  "text": "Made the story wait for the player. Dialogue moves on when they enter orbit or photograph a discovery, and they can find each planet’s three discoveries **in any order**."
+ },
+ {
+  "id": "stars.pipeline",
+  "project": "Fly Me 2 the Stars",
+  "role": "Technical Designer",
+  "date": "USC · Team of 2 · Feb 2026 – May 2026",
+  "link": null,
+  "part": "mine",
+  "skills": [
+   "Unreal Engine 5",
+   "Python",
+   "Google Sheets",
+   "Designer tools"
+  ],
+  "text": "Moved dialogue and its triggers into Google Sheets, so scenes could change without a C++ rebuild."
+ }
+]

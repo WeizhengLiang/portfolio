@@ -1,0 +1,44 @@
+@font-face{font-family:Anybody;src:url(/fonts/anybody.woff2) format("woff2");font-weight:400 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Familjen;src:url(/fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --night:#14164a;--yellow:#ffd83d;--engineering:#ff8038;--design:#57d9b0;--ai:#c3a8ff;
+  --wall:light-dark(#ffc2d5,#3a1650);--on-wall:light-dark(#14164a,#ffe3ec);
+  --floor:light-dark(#2b46d6,#1d2f9c);--seam:light-dark(#2139b6,#17267f);
+  --page:light-dark(#fff,#130f38);--text:light-dark(#14164a,#eeeafd);--quiet:light-dark(#4d5080,#b9b4dd);--rule:light-dark(#d5d8f0,#37327a);--link:light-dark(#2138c0,#a9b8ff);
+  --side:max(5vw,18px,(100vw - 1240px)/2);--r:var(--yellow)
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--page);color:var(--text);font:18px/1.5 Familjen,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.wide{font-family:Anybody,Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-weight:900;font-stretch:140%;font-size:clamp(34px,5.400vw,76px);letter-spacing:-.015em}
+h2{font-weight:850;font-stretch:130%;font-size:clamp(29px,3.900vw,50px)}
+h3{font-weight:800;font-stretch:118%;font-size:clamp(22px,2.300vw,30px)}
+p{margin:0;max-width:50ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+ul,dl,dd,fieldset{margin:0;padding:0;border:0;list-style:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--night)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.quiet{color:var(--quiet)}
+.lead{max-width:48ch;font-size:clamp(20px,1.900vw,25px);line-height:1.4;font-weight:600}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;justify-self:start}
+.route-engineering{--r:var(--engineering)}.route-design{--r:var(--design)}.route-ai{--r:var(--ai)}
+.media{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--floor)}
+.media video,.media img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* The figure. Its feet stand at 96.4% of its height. */
+.me{width:66px;height:121px;pointer-events:none}
+.me svg{width:100%;height:100%;overflow:visible;display:block}
+.limb{transform-box:view-box}.la,.lb{transform-origin:30px 74px}.arm.la{transform-origin:43px 50px}.arm2.lb{transform-origin:17px 50px}
+.you,.pow{opacity:0}.pow{transform-origin:80px 50px}
+@media(prefers-reduced-motion:no-preference){
+  .walk .la{animation:sw .4s infinite alternate ease-in-out}.walk .lb{animation:sw .4s infinite alternate-reverse ease-in-out}
+  .bump .arm{animation:reach 1.100s both}.bump .you{animation:you 1.100s both}.bump .pow{animation:pow 1.100s both}
+  @view-transition{navigation:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bump .arm{rotate:-84deg}.bump .you,.bump .pow{opacity:1}}
+@keyframes sw{from{rotate:-24deg}to{rotate:24deg}}
+@keyframes reach{0%,100%{rotate:0deg}30%,72%{rotate:-84deg}}
+@keyframes you{0%{opacity:1;translate:90px 0}34%,70%{opacity:1;translate:0 0}100%{opacity:0;translate:90px 0}}
+@keyframes pow{0%,32%{opacity:0;scale:.4}40%{opacity:1;scale:1.100}62%{opacity:1;scale:1}76%,100%{opacity:0;scale:1.200}}

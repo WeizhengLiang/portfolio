@@ -1,0 +1,18 @@
+---
+import { bold, byProject, factsFor, type RouteId } from '../data/site'
+const { route, stop } = Astro.props as { route: RouteId; stop?: boolean }
+const groups = byProject(factsFor(route))
+---
+<ul>
+  {groups.map(g => (
+    <li>
+      <div><h3 data-stop={stop}>{g[0].project}</h3><p class="quiet">{g[0].role}<br />{g[0].date.replaceAll('  ', ' ')}</p>{g[0].link && <a class="go" href={g[0].link.url}>{g[0].link.label ?? 'Open the project'}</a>}</div>
+      <ul>{g.map(f => <li><p set:html={bold(f.text)} />{f.part !== 'mine' && <p class="quiet">{f.part === 'team' ? 'A team result.' : 'Shared work.'}</p>}</li>)}</ul>
+    </li>
+  ))}
+</ul>
+<style>
+  ul>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px clamp(20px,4vw,56px);padding:26px 0;border-top:1px solid var(--rule)}
+  li div{display:grid;gap:6px;align-content:start}li ul li{display:block;padding:0 0 14px;border:0}.go{color:var(--link)}
+  @media(max-width:820px){ul>li{grid-template-columns:minmax(0,1fr)}}
+</style>
