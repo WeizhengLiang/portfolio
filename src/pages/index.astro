@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets'
+import me from '../assets/me.jpg'
+import Clip from '../components/Clip.astro'
+import data from '../data/projects.json'
+import '../styles/global.css'
+type Link = { name: string; url: string }
+type Main = { id: string; name: string; line: string; role: string; team: string; madeWith: string; did: string[]; award?: string; links: Link[] }
+type More = { id: string; name: string; lang?: string; role: string; line: string; url?: string }
+const { name, role, title, reel, introduction, photo, text } = data
+const links: Link[] = data.links, main: Main[] = data.main, more: More[] = data.more
+const [lead, ...rest] = introduction
+const url = new URL(Astro.url.pathname, Astro.site)
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={lead} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={title} /><meta property="og:description" content={lead} /><meta property="og:url" content={url} /><meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lato-bold.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header>
+      <div><h1>{name}</h1><p class="role">{role}</p></div>
+      <ul class="links">{links.map(l => <li><a href={l.url}>{l.name}</a></li>)}</ul>
+    </header>
+    <main>
+      <Clip {...reel} />
+      <section class="introduction">
+        <div><p class="lead">{lead}</p>{rest.map(p => <p>{p}</p>)}</div>
+        <Image src={me} alt={photo} widths={[320, 640]} sizes="256px" loading="eager" />
+      </section>
+      <section aria-labelledby="main">
+        <h2 id="main">{text.main}</h2>
+        {main.map(p => (
+          <article class="project">
+            <Clip id={p.id} name={p.name} />
+            <div>
+              <h3>{p.name}</h3>
+              <p class="line">{p.line}</p>
+              <dl>
+                <div><dt>{text.role}</dt><dd>{p.role}</dd></div>
+                <div><dt>{text.team}</dt><dd>{p.team}</dd></div>
+                <div><dt>{text.madeWith}</dt><dd>{p.madeWith}</dd></div>
+              </dl>
+              <h4>{text.did}</h4>
+              <ul class="did">{p.did.map(d => <li>{d}</li>)}</ul>
+              {p.award && <dl><div><dt>{text.award}</dt><dd>{p.award}</dd></div></dl>}
+              <ul class="links">{p.links.map(l => <li><a href={l.url}>{l.name}</a></li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </section>
+      <section aria-labelledby="more">
+        <h2 id="more">{text.more}</h2>
+        <ul class="more">
+          {more.map(p => (
+            <li>
+              <Clip id={p.id} name={p.name} />
+              <h3 lang={p.lang}>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+              <p>{p.role}</p>
+              <p>{p.line}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <h2>{text.contact}</h2>
+      <ul class="links">{links.map(l => <li><a href={l.url}>{l.name}</a></li>)}</ul>
+    </footer>
+  </body>
+</html>

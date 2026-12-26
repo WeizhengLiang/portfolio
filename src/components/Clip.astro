@@ -1,0 +1,39 @@
+---
+// Shows the video of a game. Without a video it shows the still, and without both a gray box with the name.
+import { publicDir } from 'astro:config/server'
+import data from '../data/projects.json'
+import { media } from '../lib/media.mjs'
+interface Props { id: string; name: string; alt?: string }
+const { id, name, alt = `${data.text.gameplay} ${name}` } = Astro.props
+const { video, still } = media(id, publicDir)
+const { play, pause } = data.text
+---
+<div class="clip" data-clip={id}>
+  {video ? <>
+    <video id={`clip-${id}`} src={`/media/${id}.mp4`} poster={still ? `/media/${id}.jpg` : undefined} aria-label={alt} muted loop playsinline controls preload="none"></video>
+    <button type="button" hidden aria-describedby={`clip-${id}`} data-play={play} data-pause={pause}>{play}</button>
+  </> : still ? <img src={`/media/${id}.jpg`} alt={alt} /> : <p>{name}</p>}
+</div>
+<script>
+  // Videos play only on screen. A video that the visitor paused stays paused. Without JavaScript, the browser's own controls show.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  const videos = document.querySelectorAll<HTMLVideoElement>('.clip video')
+  const stopped = new WeakSet<HTMLVideoElement>()
+  // The browser may refuse to play, or a pause may come first. The button then keeps saying "Play".
+  const play = (video: HTMLVideoElement) => video.play().catch(() => {})
+  const watch = (act: (video: HTMLVideoElement, visible: boolean) => void, rootMargin?: string) =>
+    new IntersectionObserver(entries => entries.forEach(e => act(e.target as HTMLVideoElement, e.isIntersecting)), { rootMargin })
+  const near = watch((video, visible) => { if (visible && !calm.matches) video.preload = 'auto' }, '300px')
+  const seen = watch((video, visible) => { if (!visible) video.pause(); else if (!calm.matches && !stopped.has(video)) play(video) })
+  for (const video of videos) {
+    const button = video.nextElementSibling as HTMLButtonElement
+    const label = () => { button.textContent = (video.paused ? button.dataset.play : button.dataset.pause)! }
+    video.controls = false; button.hidden = false
+    video.addEventListener('play', label); video.addEventListener('pause', label)
+    button.addEventListener('click', () => {
+      if (video.paused) { stopped.delete(video); play(video) } else { stopped.add(video); video.pause() }
+    })
+  }
+  // The load event comes after the text, the fonts and the stills, so no video delays them.
+  addEventListener('load', () => videos.forEach(video => { near.observe(video); seen.observe(video) }))
+</script>
