@@ -19,7 +19,7 @@ CI runs the same commands.
 
 ```sh
 npm run build
-npm run check          # types, facts, placeholders, private data
+npm run check          # types, facts, placeholders, private data (reads the build)
 npm run words          # grammar and sentence length, with Harper
 npx playwright test    # phones, keyboard, light and dark, links
 npm run preview & npm run design   # design rules, with Impeccable

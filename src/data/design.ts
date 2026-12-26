@@ -1,9 +1,11 @@
 // The Game design route. Every claim here comes from facts.json. `test` is a todo id while the answer is missing.
-export type Piece = {
-  id: string; name: string; meta: string; world: string; detail: string; worldLong: string; detailLong: string; cross: string
-  test: { text: string } | { todo: string }; media: { video: string; alt: string } | { todo: string }; prop: string; link?: [string, string]; lead: boolean
+type Idea = { id: string; name: string; meta: string; world: string; detail: string; cross: string; prop: string; link?: [string, string] }
+// A lead piece gets its own section. The others appear only in the crossing.
+export type Piece = Idea & {
+  lead: true; worldLong: string; detailLong: string
+  test: { text: string } | { todo: string }; media: { video: string; alt: string } | { todo: string }
 }
-export const pieces: Piece[] = [
+export const pieces: (Piece | (Idea & { lead: false }))[] = [
   {
     id: 'dance', prop: 'dance', lead: true, name: 'All Good Things', meta: 'Gameplay tools programmer. USC thesis team, September 2025 to April 2026.',
     world: 'A dance show', detail: 'A camera that sees your pose',
@@ -29,9 +31,8 @@ export const pieces: Piece[] = [
   {
     id: 'doodle', prop: 'doodle', lead: false, name: 'Doodle Cards', meta: 'Technical director. February to May 2026.',
     world: 'A party around one screen', detail: 'A phone you can tap',
-    worldLong: '', detailLong: '',
     cross: 'The first card travels from the shared screen to your phone. Tap it, and it flips.',
-    test: { todo: 'test-doodle' }, media: { todo: 'footage-doodle' }, link: ['See the game', 'https://www.asa-games.com/doodle-cards/']
+    link: ['See the game', 'https://www.asa-games.com/doodle-cards/']
   }
 ]
 export const beliefs: { say: string; because: string; proof?: string; where?: string; todo?: string }[] = [

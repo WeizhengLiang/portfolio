@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 const json = f => JSON.parse(readFileSync(`src/data/${f}.json`, 'utf8'))
 const facts = json('facts'), routes = json('routes'), todo = json('todo')
@@ -15,9 +15,11 @@ test('every route entry names a fact, and every fact has a route', () => {
   // These facts repeat another fact or belong to a team page.
   assert.deepEqual([...ids].filter(i => !used.has(i)), ['dance.award', 'doodle.simulator', 'horror.invitation'])
 })
-test('every open todo shows on a page', () => {
-  const src = files.filter(f => /^src\/.*\.(astro|ts|svelte)$/.test(f)).map(f => readFileSync(f, 'utf8')).join('\n')
-  assert.deepEqual(todo.filter(t => !src.includes(`'${t.id}'`) && !src.includes(`"${t.id}"`)).map(t => t.id), [])
+test('every open todo shows on a built page', () => {
+  // Reads dist, so run the build first.
+  const pages = readdirSync('dist', { recursive: true }).filter(f => f.endsWith('.html')).map(f => readFileSync(`dist/${f}`, 'utf8')).join('\n')
+  assert.deepEqual(todo.filter(t => !pages.includes(`data-todo="${t.id}"`)).map(t => t.id), [])
+  assert.equal(new Set(pages.match(/data-todo="[^"]+"/g)).size, todo.length)
 })
 test('no phone number or private email in the repository', () => {
   const text = files.filter(f => /\.(astro|ts|svelte|mjs|json|md|css|py|yml|html)$/.test(f) && f !== 'package-lock.json').map(f => [f, readFileSync(f, 'utf8')])
