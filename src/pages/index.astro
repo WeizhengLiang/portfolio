@@ -8,7 +8,7 @@ import Text from '../components/Text.astro'
 import data from '../data/projects.json'
 import '../styles/global.css'
 type More = { id: string; name: string; lang?: string; role: string; line: string; url?: string }
-const { name, role, title, links, reel, introduction, photo, text, ai } = data
+const { name, role, title, links, reel, introduction, photo, text, boardGames, ai } = data
 const more: More[] = data.more
 const [lead, ...rest] = introduction
 const url = new URL(Astro.url.pathname, Astro.site)
@@ -46,6 +46,21 @@ const url = new URL(Astro.url.pathname, Astro.site)
         <h2 id="projects">{text.projects}</h2>
         {data.projects.map(e => <Entry {...e} />)}
       </section>
+      <section aria-labelledby="board-games">
+        <h2 id="board-games">{text.boardGames}</h2>
+        <p class="note">{boardGames.note}</p>
+        <ul class="grid board">
+          {boardGames.games.map(g => (
+            <li>
+              <Clip id={g.id} name={g.name} alt={g.alt} />
+              <h3>{g.name}</h3>
+              <p class="soft">{g.role}</p>
+              <p>{g.line}</p>
+              <p class="soft">{g.change}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section aria-labelledby="ai">
         <h2 id="ai">{text.ai}</h2>
         <div class="entry">
@@ -61,7 +76,7 @@ const url = new URL(Astro.url.pathname, Astro.site)
       </section>
       <section aria-labelledby="more">
         <h2 id="more">{text.more}</h2>
-        <ul class="more">
+        <ul class="grid more">
           {more.map(p => (
             <li>
               <Clip id={p.id} name={p.name} lang={p.lang} />

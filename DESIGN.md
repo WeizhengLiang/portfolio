@@ -69,6 +69,9 @@ components:
   group-label:
     textColor: "{colors.soft}"
     typography: "{typography.small}"
+  board-game-detail:
+    textColor: "{colors.soft}"
+    typography: "{typography.small}"
   chart-bar:
     backgroundColor: "{colors.primary}"
     height: 20px
@@ -85,21 +88,22 @@ The games are the only color on the page. Everything else is text and space.
 
 - Black text on white. In dark mode, light text on near black. The theme follows the visitor's system.
 - **Link** is the one color. Only links and the keyboard focus use it.
-- **Soft** is a quieter text color. Only the labels "Engineering" and "Design" use it.
+- **Soft** is a quieter text color. Only the labels "Engineering" and "Design", and the role and the change of a board game, use it.
 - **Box** fills a clip place that has no video and no still, and the empty part of a chart bar.
 
 ## Typography
 
-Lato is the only typeface, in regular and bold. Size and weight show the order of importance. Color never does, except for the two soft labels.
+Lato is the only typeface, in regular and bold. Size and weight show the order of importance. Color never does, except for the soft text.
 The system font shows the Chinese names. Chinese text has `lang="zh-Hans"`, also inside a line. On a phone, headings go down to 36px, 28px and 24px.
 The design rule `overused-font` rejects Lato. The owner chose Lato, so `scripts/design.mjs` lets that one value pass.
 
 ## Layout
 
-The page is one column, at most 1120px wide, in this order: name, video, introduction, Experience, Projects, AI, More games, Contact.
+The page is one column, at most 1120px wide, in this order: name, video, introduction, Experience, Projects, Board games, AI, More games, Contact.
 
 - A large entry, in Experience or Projects, has the clip on the left and the text on the right. On a phone, the clip is above the text.
 - The earlier jobs stand below the large entries of Experience, in two columns, and in one on a phone. They have no clip.
+- Board games start with a note about all of them. The games stand below it in three columns, and in one on a phone.
 - AI looks like a large entry, with a chart in the place of the clip.
 - More games are a grid with three columns, and two on a phone. A phone is at most 640px wide.
 - Sections are 128px apart, large entries 112px. On a phone, the distances are 80px and 72px.
@@ -107,6 +111,7 @@ The page is one column, at most 1120px wide, in this order: name, video, introdu
 ## Clips
 
 - Every clip place is 16:9 and has square corners. A video with another shape is cropped to fit.
+- A board game has a picture in its clip place, never a video. The picture has its own description.
 - Videos have no sound, repeat, and play only on screen. Nothing else on the page moves.
 - The button sits in the lower right corner of the video, in the colors of the page.
 - The opening video has captions, so its button stands below the video, at the right.
@@ -121,6 +126,7 @@ The page is one column, at most 1120px wide, in this order: name, video, introdu
 ## Do's and Don'ts
 
 - Do give each large entry its parts in the same order: clip, name, one line, the facts as a table, the lead in bold, "Engineering" with its points, "Design" with its points, award, links.
+- Do give each board game its parts in the same order: picture, name, role, the idea, and what changed after tests with players.
 - Do leave out a part that an entry does not have, with its label and its space.
 - Do give a group one to three points. Each point starts with its name in bold and a period.
 - Do keep all text in `src/data/projects.json`.

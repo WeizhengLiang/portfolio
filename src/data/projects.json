@@ -16,6 +16,7 @@
   "text": {
     "experience": "Experience",
     "projects": "Projects",
+    "boardGames": "Board games",
     "ai": "AI",
     "more": "More games",
     "contact": "Contact",
@@ -136,6 +137,35 @@
       "links": [{ "name": "Download", "url": "https://weizhengliang.itch.io/fly-me-2-the-stars" }, { "name": "Trailer", "url": "https://www.youtube.com/watch?v=i3kfUX4_AG0" }]
     }
   ],
+  "boardGames": {
+    "note": "Designed in teams of four at USC, and tested with players, Fall 2025.",
+    "games": [
+      {
+        "id": "cookin-granny",
+        "name": "Cookin’ Granny",
+        "role": "Designer and Producer, card art with AI, handmade cards and boards",
+        "line": "Four grannies cook different meals but share one shopping cart.",
+        "change": "Players won too easily, and never knew what to avoid. After three rounds of tests, a prison escape became one cart that everybody steers and nobody owns. If it falls behind, all four lose.",
+        "alt": "Cover of Cookin’ Granny: a grandmother in a full shopping cart"
+      },
+      {
+        "id": "deep-space-escape",
+        "name": "Deep Space Escape",
+        "role": "Designer and Producer, card art with AI, handmade cards and board",
+        "line": "Two teams circle a planet and race to collect fuel.",
+        "change": "Players said that the other team did not matter. New cards let a team push its rival or steal from it on every turn. A bonus that nobody used was removed.",
+        "alt": "The paper prototype of Deep Space Escape beside its finished cards"
+      },
+      {
+        "id": "pathological",
+        "name": "Pathological",
+        "role": "Producer",
+        "line": "Three players tell the truth, and one must always lie.",
+        "change": "A statement about expensive board games exposed the liar at once. Statements about personal stories kept the whole table talking and guessing.",
+        "alt": "Drawing of a statement card and four answers from Pathological"
+      }
+    ]
+  },
   "ai": {
     "chart": {
       "name": "Win rate against the hardest bot",
