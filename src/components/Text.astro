@@ -1,0 +1,6 @@
+---
+// Shows a text. Only its Chinese parts get the language of the entry, because the rest is English.
+interface Props { text: string; lang?: string }
+const { text, lang } = Astro.props
+---
+{lang ? text.split(/(\p{Script=Han}+)/u).map((part, i) => i % 2 ? <span lang={lang}>{part}</span> : part) : text}

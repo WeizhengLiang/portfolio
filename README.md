@@ -33,16 +33,22 @@ npm run design         # design rules, with Impeccable
 - `<id>.mp4`, the video. The opening video, `reel.mp4`, may have up to 8 MB. Every other file must stay under 2 MB.
 - `<id>.jpg`, the still. The page shows it before the video plays. All stills load with the page, so keep each one under 100 KB. A test fails when the page without videos reaches 1.5 MB.
 
-The next build finds the files. Without a video the page shows the still, and without both a gray box with the game's name.
+The next build finds the files. Without a video the page shows the still, and without both a gray box with the name of the game.
+
+The opening video may have captions. Its button stands below it and never covers them.
 
 `npm run todo -- --launch` fails until nothing is missing.
 
-## Add a game or change text
+## Add an entry or change text
 
-All text and links are in `src/data/projects.json`. Add a game to `main` or `more`, and the page shows it.
+All text and links are in `src/data/projects.json`. The page shows each entry that you add.
 
-- A game in `main` needs `id`, `name`, `line`, `role`, `team`, `madeWith`, three points in `did`, and `links`. `award` is optional.
-- A game in `more` needs `id`, `name`, `role` and `line`. `url` and `lang`, the language of the name, are optional.
+- An entry in `experience` or `projects` needs `id`, `name`, `line`, `facts` and `links`. `lead`, `engineering`, `design` and `award` are optional. `engineering` and `design` have one to three points each.
+- When the name of an entry is not the name of its game, such as the name of a studio, add `game`. The clip and `npm run todo` then use it.
+- A job in `earlier` needs `name`, `role`, `place` and `dates`. It has no clip.
+- `ai` has a `chart`, `points` and `links`. The value of a bar is a percentage from 0 to 100.
+- A game in `more` needs `id`, `name`, `role` and `line`. `url` is optional.
+- An entry with Chinese text needs `"lang": "zh-Hans"`. The page marks only the Chinese parts with it.
 
 When `npm run words` rejects a name, add it to `KNOWN` in `scripts/words.mjs`.
 
@@ -51,8 +57,9 @@ When `npm run words` rejects a name, add it to `KNOWN` in `scripts/words.mjs`.
 | Path | What it holds |
 | --- | --- |
 | `DESIGN.md` | The design rules that people and agents follow |
-| `src/data/projects.json` | All text, links and games |
+| `src/data/projects.json` | All text, links, jobs and games |
 | `src/pages/index.astro` | The page |
+| `src/components/Entry.astro` | One large entry in Experience or Projects |
 | `src/components/Clip.astro` | One clip place, and the script that plays the videos |
 | `src/lib/media.mjs` | Which files a clip has |
 | `public/media/` | The videos and stills |

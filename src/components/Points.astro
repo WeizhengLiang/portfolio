@@ -1,0 +1,5 @@
+---
+// A list of points. Each one starts with its name in bold.
+interface Props { points: { name: string; text: string }[] }
+---
+<ul class="points">{Astro.props.points.map(p => <li><strong>{p.name}.</strong> {p.text}</li>)}</ul>

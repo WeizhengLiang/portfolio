@@ -5,32 +5,63 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 const data = JSON.parse(readFileSync('src/data/projects.json', 'utf8'))
-const clips = [data.reel, ...data.main, ...data.more]
+const entries = [...data.experience, ...data.projects], clips = [data.reel, ...entries, ...data.more]
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).trim().split('\n').filter(f => existsSync(f))
 
-test('each main project has the same parts and three points', () => {
-  const parts = ['id', 'name', 'line', 'role', 'team', 'madeWith', 'did', 'links']
-  for (const p of data.main) {
-    assert.deepEqual(Object.keys(p).filter(k => k !== 'award'), parts, p.id)
-    assert.equal(p.did.length, 3, p.id)
+test('each entry has the parts that the page needs, and one to three points in a group', () => {
+  const needed = ['id', 'name', 'line', 'facts', 'links'], optional = ['game', 'lang', 'lead', 'engineering', 'design', 'award']
+  const named = (list, value) => list.length > 0 && list.every(i => Object.keys(i).join() === `name,${value}` && i.name && i[value])
+  for (const e of entries) {
+    assert.deepEqual(Object.keys(e).filter(k => !optional.includes(k)), needed, e.id)
+    assert.ok(named(e.facts, 'value') && named(e.links, 'url'), e.id)
+    for (const points of [e.engineering, e.design]) if (points) assert.ok(named(points, 'text') && points.length <= 3, e.id)
   }
+  for (const job of data.earlier) assert.deepEqual(Object.keys(job), ['name', 'role', 'place', 'dates'], job.name)
 })
 test('each clip has its own id', () => {
   assert.equal(new Set(clips.map(c => c.id)).size, clips.length)
 })
+// Reads dist, so run the build first.
+const built = () => readFileSync('dist/index.html', 'utf8').replace(/<head>[\s\S]*<\/head>/, '').replaceAll('&#39;', "'").replaceAll('&amp;', '&')
 test('the built page shows everything in the agreed order', () => {
-  // Reads dist, so run the build first.
-  const html = readFileSync('dist/index.html', 'utf8').replace(/<head>[\s\S]*<\/head>/, '').replaceAll('&#39;', "'").replaceAll('&amp;', '&')
-  const { text } = data, urls = data.links.map(l => l.url)
-  const main = p => [`data-clip="${p.id}"`, `>${p.name}<`, p.line, text.role, p.role, text.team, p.team, text.madeWith, p.madeWith, text.did, ...p.did, ...(p.award ? [text.award, p.award] : []), ...p.links.map(l => l.url)]
+  const html = built().replace(/<span lang="zh-Hans">(.*?)<\/span>/g, '$1')
+  const { text, ai } = data, urls = data.links.map(l => l.url)
+  const points = list => list.map(p => `<li><strong>${p.name}.</strong> ${p.text}</li>`), group = (label, list) => list ? [`>${label}<`, ...points(list)] : []
+  const entry = e => [
+    `data-clip="${e.id}"`, `>${e.name}<`, e.line, ...e.facts.flatMap(f => [`>${f.name}<`, `>${f.value}<`]), ...(e.lead ? [`>${e.lead}<`] : []),
+    ...group(text.engineering, e.engineering), ...group(text.design, e.design), ...(e.award ? [`>${text.award}<`, e.award] : []), ...e.links.map(l => l.url)
+  ]
+  const job = j => [`>${j.name}<`, j.role, j.place, j.dates]
   const more = p => [`data-clip="${p.id}"`, ...(p.url ? [p.url] : []), `>${p.name}<`, p.role, p.line]
+  const parts = [
+    `>${data.name}<`, data.role, ...urls, 'data-clip="reel"', ...data.introduction,
+    `>${text.experience}<`, ...data.experience.flatMap(entry), ...data.earlier.flatMap(job),
+    `>${text.projects}<`, ...data.projects.flatMap(entry),
+    `>${text.ai}<`, ai.chart.name, ...ai.chart.bars.flatMap(b => [b.name, `${b.value}%`]), ...points(ai.points), ...ai.links.map(l => l.url),
+    `>${text.more}<`, ...data.more.flatMap(more), `>${text.contact}<`, ...urls
+  ]
   let at = -1
-  for (const part of [`>${data.name}<`, data.role, ...urls, 'data-clip="reel"', ...data.introduction, `>${text.main}<`, ...data.main.flatMap(main), `>${text.more}<`, ...data.more.flatMap(more), `>${text.contact}<`, ...urls]) {
+  for (const part of parts) {
     const next = html.indexOf(part, at + 1)
     assert.ok(next > at, `"${part}" is missing or too early`)
     at = next
   }
   assert.equal(html.match(/data-clip=/g).length, clips.length)
+})
+test('a part that an entry does not have leaves no label and no empty element', () => {
+  const { text } = data, articles = built().split('<article').slice(1).map(a => a.split('</article>')[0])
+  assert.equal(articles.length, entries.length)
+  for (const [i, e] of entries.entries()) {
+    const labels = { [text.engineering]: e.engineering, [text.design]: e.design, [text.award]: e.award }
+    for (const [label, part] of Object.entries(labels)) assert.equal(articles[i].includes(`>${label}<`), Boolean(part), `${e.id}: ${label}`)
+    assert.doesNotMatch(articles[i], /<(p|ul|dl|h4)\b[^>]*>\s*<\/\1>/, e.id)
+  }
+})
+test('all Chinese text on the page is marked as Chinese', () => {
+  const html = built(), marked = /<(\w+)[^>]* lang="zh-Hans"[^>]*>[^<]*<\/\1>/g
+  assert.match(html, /\p{Script=Han}/u)
+  // The accessible name of a clip mixes both languages in one attribute, where no part can have its own language.
+  assert.doesNotMatch(html.replace(marked, '').replace(/ (aria-label|alt)="[^"]*"/g, ''), /\p{Script=Han}/u)
 })
 test('todo lists what is missing, and --launch fails until nothing is', () => {
   const dir = mkdtempSync(join(tmpdir(), 'todo-')), media = join(dir, 'public/media')
@@ -38,6 +69,7 @@ test('todo lists what is missing, and --launch fails until nothing is', () => {
   mkdirSync(media, { recursive: true })
   const todo = (...args) => { const { status, stdout } = spawnSync('node', [join(dir, 'scripts/todo.mjs'), ...args], { encoding: 'utf8' }); return { status, lines: stdout.trim().split('\n') } }
   assert.deepEqual(todo().lines.map(l => l.split(' ')[0]), [...clips.map(c => c.id), String(clips.length)])
+  for (const { id, name, game } of data.experience) assert.ok(todo().lines.some(l => l.startsWith(id) && l.includes(` ${game ?? name}: `)), id)
   assert.equal(todo().status, 0); assert.equal(todo('--launch').status, 1)
   for (const { id } of clips) for (const end of ['mp4', 'jpg']) writeFileSync(join(media, `${id}.${end}`), '')
   rmSync(join(media, 'melee.jpg')); rmSync(join(media, 'reel.mp4'))

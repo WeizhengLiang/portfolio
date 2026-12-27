@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import data from '../src/data/projects.json' with { type: 'json' }
 const now = 'http://127.0.0.1:4321/', full = 'http://127.0.0.1:4322/'
-const clips = [data.reel, ...data.main, ...data.more]
+const clips: { id: string; name: string; game?: string }[] = [data.reel, ...data.experience, ...data.projects, ...data.more]
 const clip = (page: Page, id: string) => page.locator(`[data-clip="${id}"]`)
 const paused = (page: Page, id: string) => clip(page, id).locator('video').evaluate((v: HTMLVideoElement) => v.paused)
 const scrollThrough = (page: Page) => page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)) } })
@@ -35,17 +35,67 @@ for (const [state, url] of [['now', now], ['with all files', full]]) {
     expect(bytes).toBeGreaterThan(50_000); expect(bytes).toBeLessThan(1_500_000)
   })
 }
-test('each clip place shows the video, else the still, else a box with the name', async ({ page }) => {
+test('each clip place shows the video, else the still, else a box with the name of the game', async ({ page }) => {
   for (const [url, folder] of [[now, 'public'], [full, '.stand-in/public']]) {
     await page.goto(url)
-    for (const { id, name } of clips) {
+    for (const { id, name, game = name } of clips) {
       const [video, still] = ['mp4', 'jpg'].map(end => existsSync(`${folder}/media/${id}.${end}`)), box = clip(page, id)
       await expect(box.locator('video')).toHaveCount(video ? 1 : 0); await expect(box.locator('img')).toHaveCount(!video && still ? 1 : 0)
       if (video && still) await expect(box.locator('video')).toHaveAttribute('poster', `/media/${id}.jpg`)
-      if (!video && !still) await expect(box).toHaveText(name)
-      if (video || still) await expect(box.locator('video, img')).toHaveAccessibleName(id === 'reel' ? data.reel.alt : `Gameplay of ${name}`)
+      if (!video && !still) await expect(box).toHaveText(game)
+      if (video || still) await expect(box.locator('video, img')).toHaveAccessibleName(id === 'reel' ? data.reel.alt : `Gameplay of ${game}`)
     }
   }
+})
+test('the sections and their columns follow the design at each width', async ({ page }) => {
+  const { text } = data
+  const lefts = (selector: string) => page.locator(selector).evaluateAll(all => new Set(all.map(e => Math.round(e.getBoundingClientRect().left))).size)
+  for (const [width, large, earlier, more] of [[1440, 2, 2, 3], [768, 2, 2, 3], [360, 1, 1, 2]]) {
+    await page.setViewportSize({ width, height: 800 }); await page.goto(full)
+    expect(await page.getByRole('heading', { level: 2 }).allTextContents()).toEqual([text.experience, text.projects, text.ai, text.more, text.contact])
+    // The clip or the chart is the first part of a large entry, on the left or, on a phone, above the text.
+    expect(await page.locator('.entry').count()).toBe(data.experience.length + data.projects.length + 1)
+    expect(await lefts('.entry > *')).toBe(large)
+    expect(await page.locator('.entry').evaluateAll(all => all.every(e => e.firstElementChild!.matches('.clip, .chart')))).toBe(true)
+    expect(await lefts('.earlier > li')).toBe(earlier); expect(await lefts('.more > li')).toBe(more)
+  }
+  await expect(page.locator('.earlier .clip')).toHaveCount(0)
+})
+test('the lead is bold and larger than the points, and the labels are quiet', async ({ page }) => {
+  await page.goto(now)
+  const look = (selector: string) => page.locator(selector).first().evaluate(e => { const { fontWeight, fontSize, color } = getComputedStyle(e); return { weight: fontWeight, size: parseFloat(fontSize), color } })
+  const [lead, point, label] = [await look('.entry .lead'), await look('.points li'), await look('.entry h4')]
+  expect(lead.weight).toBe('700'); expect(lead.size).toBeGreaterThan(point.size)
+  expect(label.weight).toBe('400'); expect(label.color).not.toBe(point.color)
+})
+test('the button of the opening video stands below it at the right, and the other buttons stay inside their clips', async ({ page }) => {
+  for (const width of [1440, 360]) {
+    await page.setViewportSize({ width, height: 800 }); await page.goto(full)
+    for (const { id } of clips) {
+      const video = clip(page, id).locator('video'); if (!await video.count()) continue
+      const v = (await video.boundingBox())!, b = (await clip(page, id).getByRole('button').boundingBox())!
+      expect(b.x + b.width, id).toBeCloseTo(v.x + v.width, 0)
+      if (id === 'reel') expect(b.y, id).toBeGreaterThanOrEqual(v.y + v.height - .5); else expect(b.y + b.height, id).toBeCloseTo(v.y + v.height, 0)
+    }
+    const button = (await clip(page, 'reel').getByRole('button').boundingBox())!, next = (await page.locator('.introduction').boundingBox())!
+    expect(button.y + button.height).toBeLessThan(next.y)
+  }
+})
+test('each bar of the chart is as long as its value, and a screen reader gets the names and values once', async ({ page }) => {
+  const { name, bars } = data.ai.chart
+  for (const width of [1440, 360]) {
+    await page.setViewportSize({ width, height: 800 }); await page.goto(now)
+    const full = (await page.locator('.chart').boundingBox())!.width, drawn = await page.locator('.chart .bar').evaluateAll(all => all.map(b => b.getBoundingClientRect().width))
+    expect(drawn.length).toBe(bars.length); bars.forEach((b, i) => expect(drawn[i] / full * 100).toBeCloseTo(b.value, 0))
+  }
+  await expect(page.locator('.chart')).toMatchAriaSnapshot(`
+    - figure "${name}":
+      - /children: equal
+      - text: ${name}
+      - list:
+        - /children: equal
+${bars.map(b => `        - listitem: ${b.name} ${b.value}%`).join('\n')}
+  `)
 })
 test('the opening video starts to load after the stills, and the other clips only near the screen', async ({ page }) => {
   const log: string[] = []
