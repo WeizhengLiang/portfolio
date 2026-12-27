@@ -16,25 +16,51 @@ const { play, pause } = data.text
   </> : <img src={`/media/${id}.jpg`} alt={alt} />}
 </div>}
 <script>
-  // Videos play only on screen. A video that the visitor paused stays paused. Without JavaScript, the browser's own controls show.
+  // At most one video plays: the one that the visitor started, else the one under the pointer, else the one nearest to the middle of the window.
+  // Videos play only on screen. A video that the visitor paused stays paused when its turn comes, and no other one takes that turn.
+  // Without JavaScript, the browser's own controls show.
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
-  const videos = document.querySelectorAll<HTMLVideoElement>('.clip video')
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('.clip video')]
   const stopped = new WeakSet<HTMLVideoElement>()
-  // The browser may refuse to play, or a pause may come first. The button then keeps saying "Play".
-  const play = (video: HTMLVideoElement) => video.play().catch(() => {})
-  const watch = (act: (video: HTMLVideoElement, visible: boolean) => void, rootMargin?: string) =>
-    new IntersectionObserver(entries => entries.forEach(e => act(e.target as HTMLVideoElement, e.isIntersecting)), { rootMargin })
-  const near = watch((video, visible) => { if (visible && !calm.matches) video.preload = 'auto' }, '300px')
-  const seen = watch((video, visible) => { if (!visible) video.pause(); else if (!calm.matches && !stopped.has(video)) play(video) })
+  let started: HTMLVideoElement | undefined, pointer: [number, number] | undefined
+  const onScreen = (video: HTMLVideoElement) => { const { top, bottom } = video.getBoundingClientRect(); return bottom > 0 && top < innerHeight }
+  const fromMiddle = (video: HTMLVideoElement) => { const { left, right, top, bottom } = video.getBoundingClientRect(); return Math.hypot(left + right - innerWidth, top + bottom - innerHeight) }
+  const next = () => {
+    if (started && onScreen(started)) return started
+    // With reduced motion, a video that comes back to the screen waits for its button again.
+    if (calm.matches) { started = undefined; return }
+    // The load event comes after the text, the fonts and the stills, so no video delays them.
+    if (document.readyState !== 'complete') return
+    const seen = videos.filter(onScreen), under = pointer && document.elementFromPoint(...pointer)?.closest('.clip')
+    return seen.find(video => video.parentElement === under) ?? seen.sort((a, b) => fromMiddle(a) - fromMiddle(b))[0]
+  }
+  const update = () => {
+    const video = next()
+    for (const other of videos) if (other !== video) other.pause()
+    // The browser may refuse to play, or a pause may come first. The button then keeps saying "Play".
+    if (video?.paused && !stopped.has(video)) video.play().catch(() => {})
+  }
+  let frame = 0
+  const soon = () => { frame ||= requestAnimationFrame(() => { frame = 0; update() }) }
   for (const video of videos) {
     const button = video.nextElementSibling as HTMLButtonElement
     const label = () => { button.textContent = (video.paused ? button.dataset.play : button.dataset.pause)! }
     video.controls = false; button.hidden = false
     video.addEventListener('play', label); video.addEventListener('pause', label)
     button.addEventListener('click', () => {
-      if (video.paused) { stopped.delete(video); play(video) } else { stopped.add(video); video.pause() }
+      if (video.paused) {
+        stopped.delete(video); started = video
+        // The button of the opening video stands below it, so it can be on screen alone.
+        if (!onScreen(video)) video.scrollIntoView({ block: 'nearest' })
+      } else { stopped.add(video); if (started === video) started = undefined; video.pause() }
+      update()
     })
   }
-  // The load event comes after the text, the fonts and the stills, so no video delays them.
-  addEventListener('load', () => videos.forEach(video => { near.observe(video); seen.observe(video) }))
+  // A finger leaves no pointer behind, so only a mouse or a pen counts.
+  const point = (at?: [number, number]) => { pointer = at; soon() }
+  addEventListener('pointermove', e => point(e.pointerType === 'touch' ? undefined : [e.clientX, e.clientY]))
+  document.documentElement.addEventListener('pointerleave', () => point())
+  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); calm.addEventListener('change', soon)
+  const near = new IntersectionObserver(entries => { for (const e of entries) if (e.isIntersecting && !calm.matches) (e.target as HTMLVideoElement).preload = 'auto' }, { rootMargin: '300px' })
+  addEventListener('load', () => { videos.forEach(video => near.observe(video)); update() })
 </script>

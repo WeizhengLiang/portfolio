@@ -33,6 +33,10 @@ test('the board games have a note, and each one has the parts that the page need
     assert.ok(Object.values(g).every(Boolean), g.id)
   }
 })
+test('each section with a line on its skill has that line, and no other section', () => {
+  assert.deepEqual(Object.keys(data.text.about), ['experience', 'projects', 'ai', 'boardGames', 'more'])
+  for (const [section, line] of Object.entries(data.text.about)) assert.ok(line && data.text[section], section)
+})
 test('each clip has its own id', () => {
   assert.equal(new Set(clips.map(c => c.id)).size, clips.length)
 })
@@ -43,20 +47,22 @@ test('the built page shows everything in the agreed order', () => {
   const { text, ai } = data, urls = data.links.map(l => l.url)
   const points = list => list.map(p => `<li><strong>${p.name}.</strong> ${p.text}</li>`), group = (label, list) => list ? [`>${label}<`, ...points(list)] : []
   const clip = c => shown(c) ? [`data-clip="${c.id}"`] : []
+  // The dot belongs to the fact before it, so no line can start with a dot. The labels of the facts stay in the data.
   const entry = e => [
-    ...clip(e), `>${e.name}<`, e.line, ...e.facts.flatMap(f => [`>${f.name}<`, `>${f.value}<`]), ...(e.lead ? [`>${e.lead}<`] : []),
+    `>${e.name}<`, e.line, ...e.facts.map((f, i) => `>${f.value}${i < e.facts.length - 1 ? '\u00a0·' : ''}<`), ...clip(e), ...(e.lead ? [`>${e.lead}<`] : []),
     ...group(text.engineering, e.engineering), ...group(text.design, e.design), ...(e.award ? [`>${text.award}<`, e.award] : []), ...e.links.map(l => l.url)
   ]
   const job = j => [`>${j.name}<`, j.role, j.place, j.dates, ...(j.line ? [`>${j.line}<`] : []), ...(j.links ?? []).map(l => l.url)]
   const boardGame = g => [...clip(g), `>${g.name}</h3>`, `>${g.role}<`, `>${g.line}<`, `>${g.change}<`]
   const more = p => [...clip(p), ...(p.url ? [p.url] : []), `>${p.name}<`, p.role, p.line]
+  const band = section => [`>${text[section]}<`, `>${text.about[section]}<`]
   const parts = [
     `>${data.name}<`, data.role, ...urls, ...clip(data.reel), ...data.introduction,
-    `>${text.experience}<`, ...data.experience.flatMap(entry), ...data.earlier.flatMap(job),
-    `>${text.projects}<`, ...data.projects.flatMap(entry),
-    `>${text.boardGames}<`, `>${data.boardGames.note}<`, ...boardGames.flatMap(boardGame),
-    `>${text.ai}<`, ai.chart.name, ...ai.chart.bars.flatMap(b => [b.name, `${b.value}%`]), ...points(ai.points), ...ai.links.map(l => l.url),
-    `>${text.more}<`, ...data.more.flatMap(more), `>${text.contact}<`, ...urls
+    ...band('experience'), ...data.experience.flatMap(entry), ...data.earlier.flatMap(job),
+    ...band('projects'), ...data.projects.flatMap(entry),
+    ...band('ai'), ai.chart.name, ...ai.chart.bars.flatMap(b => [b.name, `${b.value}%`]), ...points(ai.points), ...ai.links.map(l => l.url),
+    ...band('boardGames'), `>${data.boardGames.note}<`, ...boardGames.flatMap(boardGame),
+    ...band('more'), ...data.more.flatMap(more), `>${text.contact}<`, ...urls
   ]
   let at = -1
   for (const part of parts) {
@@ -72,6 +78,7 @@ test('a part that an entry does not have leaves no label and no empty element', 
   for (const [i, e] of entries.entries()) {
     const labels = { [text.engineering]: e.engineering, [text.design]: e.design, [text.award]: e.award }
     for (const [label, part] of Object.entries(labels)) assert.equal(articles[i].includes(`>${label}<`), Boolean(part), `${e.id}: ${label}`)
+    for (const { name } of e.facts) assert.ok(!articles[i].includes(`>${name}<`), `${e.id}: ${name}`)
   }
   assert.doesNotMatch(built(), /<(div|p|ul|dl|h4)\b[^>]*>\s*<\/\1>/)
 })

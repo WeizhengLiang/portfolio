@@ -25,7 +25,14 @@
     "award": "Award",
     "pause": "Pause",
     "play": "Play",
-    "gameplay": "Gameplay of"
+    "gameplay": "Gameplay of",
+    "about": {
+      "experience": "Engineering in game studios and a research lab",
+      "projects": "Game systems and tools, built with teams",
+      "ai": "Game AI, and tests for coding agents",
+      "boardGames": "Game design, tested with players",
+      "more": "Smaller games, solo and in teams"
+    }
   },
   "experience": [
     {

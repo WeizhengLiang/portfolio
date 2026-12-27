@@ -1,0 +1,10 @@
+---
+// One section of the page. It starts with its band: the title and, beside it, the skill that the section shows.
+// The id is on the section, not on the title, because a link to a title that stays at the top would not scroll.
+interface Props { id: string; title: string; about: string; low?: boolean }
+const { id, title, about, low } = Astro.props
+---
+<section id={id} aria-labelledby={`${id}-title`}>
+  <div class:list={['band', { low }]}><h2 id={`${id}-title`}>{title}</h2><p>{about}</p></div>
+  <div class="inside"><slot /></div>
+</section>

@@ -1,6 +1,6 @@
 ---
-// One large entry in Experience or Projects. A part that the entry does not have leaves nothing on the page.
-// With a clip, all text stands beside it. Without one, the two parts of the text are two equal columns.
+// One large entry in Experience or Projects, in its frame. A part that the entry does not have leaves nothing on the page.
+// With a clip, the text stands beside it. Without one, the lead is as wide as the frame, and the two groups are columns.
 import { publicDir } from 'astro:config/server'
 import type { ComponentProps } from 'astro/types'
 import data from '../data/projects.json'
@@ -17,18 +17,19 @@ const { id, name, game, lang, line, facts, lead, engineering, design, award, lin
 const { text } = data
 const { video, still } = media(id, publicDir)
 ---
-<article class:list={['entry', { halves: !video && !still }]}>
-  <Clip id={id} name={name} game={game} />
-  <div>
+<article class="frame entry">
+  <h3><Text text={name} lang={lang} /></h3>
+  <p class="line"><Text text={line} lang={lang} /></p>
+  {/* Each dot belongs to the fact before it, so no line starts with a dot. */}
+  <p class="facts">{facts.map((f, i) => <>{i > 0 && ' '}<span>{f.value}{i < facts.length - 1 && '\u00a0·'}</span></>)}</p>
+  <div class:list={{ beside: video || still }}>
+    <Clip id={id} name={name} game={game} />
     <div>
-      <h3><Text text={name} lang={lang} /></h3>
-      <p class="line"><Text text={line} lang={lang} /></p>
-      <table><tbody>{facts.map(f => <tr><th scope="row">{f.name}</th><td>{f.value}</td></tr>)}</tbody></table>
       {lead && <p class="lead">{lead}</p>}
-    </div>
-    <div>
-      {engineering && <><h4>{text.engineering}</h4><Points points={engineering} /></>}
-      {design && <><h4>{text.design}</h4><Points points={design} /></>}
+      {(engineering || design) && <div class="groups">
+        {engineering && <div><h4>{text.engineering}</h4><Points points={engineering} /></div>}
+        {design && <div><h4>{text.design}</h4><Points points={design} /></div>}
+      </div>}
       {award && <dl><dt>{text.award}</dt><dd>{award}</dd></dl>}
       <ul class="links">{links.map(l => <li><a href={l.url}>{l.name}</a></li>)}</ul>
     </div>
