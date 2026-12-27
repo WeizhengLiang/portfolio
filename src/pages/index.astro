@@ -5,6 +5,7 @@ import me from '../assets/me.jpg'
 import Clip from '../components/Clip.astro'
 import Entry from '../components/Entry.astro'
 import Points from '../components/Points.astro'
+import Section from '../components/Section.astro'
 import Text from '../components/Text.astro'
 import data from '../data/projects.json'
 import { media } from '../lib/media.mjs'
@@ -12,6 +13,7 @@ import '../styles/global.css'
 type Job = { name: string; lang?: string; role: string; place: string; dates: string; line?: string; links?: { name: string; url: string }[] }
 type More = { id: string; name: string; lang?: string; role: string; line: string; url?: string }
 const { name, role, title, links, reel, introduction, photo, text, boardGames, ai } = data
+const { about } = text
 const earlier: Job[] = data.earlier, more: More[] = data.more
 // One picture alone would leave holes above the other games, so the board games show all pictures or none.
 const pictures = boardGames.games.every(g => media(g.id, publicDir).still)
@@ -38,31 +40,40 @@ const url = new URL(Astro.url.pathname, Astro.site)
     </header>
     <main>
       <Clip {...reel} />
-      <section class="introduction">
+      <div class="introduction">
         <div><p class="lead">{lead}</p>{rest.map(p => <p>{p}</p>)}</div>
         <Image src={me} alt={photo} widths={[320, 640]} sizes="256px" loading="eager" />
-      </section>
-      <section aria-labelledby="experience">
-        <h2 id="experience">{text.experience}</h2>
+      </div>
+      <Section id="experience" title={text.experience} about={about.experience}>
         {data.experience.map(e => <Entry {...e} />)}
         <ul class="earlier">
           {earlier.map(j => (
             <li>
               <h3><Text text={j.name} lang={j.lang} /></h3>
               <p>{j.role}</p>
-              <p>{j.place}, {j.dates}</p>
-              {j.line && <p><Text text={j.line} lang={j.lang} /></p>}
+              <p class="when">{j.place}, {j.dates}</p>
+              {j.line && <p class="line"><Text text={j.line} lang={j.lang} /></p>}
               {j.links && <ul class="links">{j.links.map(l => <li><a href={l.url}>{l.name}</a></li>)}</ul>}
             </li>
           ))}
         </ul>
-      </section>
-      <section aria-labelledby="projects">
-        <h2 id="projects">{text.projects}</h2>
+      </Section>
+      <Section id="projects" title={text.projects} about={about.projects}>
         {data.projects.map(e => <Entry {...e} />)}
-      </section>
-      <section aria-labelledby="board-games">
-        <h2 id="board-games">{text.boardGames}</h2>
+      </Section>
+      <Section id="ai" title={text.ai} about={about.ai}>
+        <div class="frame beside">
+          <figure class="chart">
+            <figcaption>{ai.chart.name}</figcaption>
+            <ul>{ai.chart.bars.map(b => <li>{b.name} <span>{b.value}%</span><span class="track"><span class="bar" style={`width:${b.value}%`}></span></span></li>)}</ul>
+          </figure>
+          <div>
+            <Points points={ai.points} />
+            <ul class="links">{ai.links.map(l => <li><a href={l.url}>{l.name}</a></li>)}</ul>
+          </div>
+        </div>
+      </Section>
+      <Section id="board-games" title={text.boardGames} about={about.boardGames} low>
         <p class="note">{boardGames.note}</p>
         <ul class="grid board">
           {boardGames.games.map(g => (
@@ -75,22 +86,8 @@ const url = new URL(Astro.url.pathname, Astro.site)
             </li>
           ))}
         </ul>
-      </section>
-      <section aria-labelledby="ai">
-        <h2 id="ai">{text.ai}</h2>
-        <div class="entry">
-          <figure class="chart">
-            <figcaption>{ai.chart.name}</figcaption>
-            <ul>{ai.chart.bars.map(b => <li>{b.name} <span>{b.value}%</span><span class="track"><span class="bar" style={`width:${b.value}%`}></span></span></li>)}</ul>
-          </figure>
-          <div>
-            <Points points={ai.points} />
-            <ul class="links">{ai.links.map(l => <li><a href={l.url}>{l.name}</a></li>)}</ul>
-          </div>
-        </div>
-      </section>
-      <section aria-labelledby="more">
-        <h2 id="more">{text.more}</h2>
+      </Section>
+      <Section id="more" title={text.more} about={about.more} low>
         <ul class="grid more">
           {more.map(p => (
             <li>
@@ -101,9 +98,9 @@ const url = new URL(Astro.url.pathname, Astro.site)
             </li>
           ))}
         </ul>
-      </section>
+      </Section>
     </main>
-    <footer>
+    <footer id="contact" class="band">
       <h2>{text.contact}</h2>
       <ul class="links">{links.map(l => <li><a href={l.url}>{l.name}</a></li>)}</ul>
     </footer>
