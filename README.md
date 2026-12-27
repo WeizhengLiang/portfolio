@@ -28,12 +28,12 @@ npm run design         # design rules, with Impeccable
 
 ## Add a clip
 
-`npm run todo` lists each game, and the opening video, without a video or a still. For each one, put two files in `public/media/`:
+`npm run todo` lists each game, and the opening video, without a video or a still. A board game needs only the still, never a video. For every other clip, put two files in `public/media/`:
 
 - `<id>.mp4`, the video. The opening video, `reel.mp4`, may have up to 8 MB. Every other file must stay under 2 MB.
 - `<id>.jpg`, the still. The page shows it before the video plays. All stills load with the page, so keep each one under 100 KB. A test fails when the page without videos reaches 1.5 MB.
 
-The next build finds the files. Without a video the page shows the still, and without both a gray box with the name of the game.
+The next build finds the files. Without a video, as for each board game, the page shows the still, and without both a gray box with the name of the game.
 
 The opening video may have captions. Its button stands below it and never covers them.
 
@@ -46,6 +46,7 @@ All text and links are in `src/data/projects.json`. The page shows each entry th
 - An entry in `experience` or `projects` needs `id`, `name`, `line`, `facts` and `links`. `lead`, `engineering`, `design` and `award` are optional. `engineering` and `design` have one to three points each.
 - When the name of an entry is not the name of its game, such as the name of a studio, add `game`. The clip and `npm run todo` then use it.
 - A job in `earlier` needs `name`, `role`, `place` and `dates`. It has no clip.
+- `boardGames` has a `note` and `games`. Each game needs `id`, `name`, `role`, `line`, `change` and `alt`. `line` is the idea of the game, `change` says what the tests with players changed, and `alt` describes the picture.
 - `ai` has a `chart`, `points` and `links`. The value of a bar is a percentage from 0 to 100.
 - A game in `more` needs `id`, `name`, `role` and `line`. `url` is optional.
 - An entry with Chinese text needs `"lang": "zh-Hans"`. The page marks only the Chinese parts with it.

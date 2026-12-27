@@ -5,7 +5,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 const data = JSON.parse(readFileSync('src/data/projects.json', 'utf8'))
-const entries = [...data.experience, ...data.projects], clips = [data.reel, ...entries, ...data.more]
+const entries = [...data.experience, ...data.projects], boardGames = data.boardGames.games, clips = [data.reel, ...entries, ...boardGames, ...data.more]
+// A board game has only a still. Every other clip has a video too.
+const ends = clip => boardGames.includes(clip) ? ['jpg'] : ['mp4', 'jpg']
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).trim().split('\n').filter(f => existsSync(f))
 
 test('each entry has the parts that the page needs, and one to three points in a group', () => {
@@ -17,6 +19,13 @@ test('each entry has the parts that the page needs, and one to three points in a
     for (const points of [e.engineering, e.design]) if (points) assert.ok(named(points, 'text') && points.length <= 3, e.id)
   }
   for (const job of data.earlier) assert.deepEqual(Object.keys(job), ['name', 'role', 'place', 'dates'], job.name)
+})
+test('the board games have a note, and each one has the parts that the page needs', () => {
+  assert.deepEqual(Object.keys(data.boardGames), ['note', 'games']); assert.ok(data.boardGames.note)
+  for (const g of boardGames) {
+    assert.deepEqual(Object.keys(g), ['id', 'name', 'role', 'line', 'change', 'alt'], g.id)
+    assert.ok(Object.values(g).every(Boolean), g.id)
+  }
 })
 test('each clip has its own id', () => {
   assert.equal(new Set(clips.map(c => c.id)).size, clips.length)
@@ -32,11 +41,13 @@ test('the built page shows everything in the agreed order', () => {
     ...group(text.engineering, e.engineering), ...group(text.design, e.design), ...(e.award ? [`>${text.award}<`, e.award] : []), ...e.links.map(l => l.url)
   ]
   const job = j => [`>${j.name}<`, j.role, j.place, j.dates]
+  const boardGame = g => [`data-clip="${g.id}"`, `>${g.name}</h3>`, `>${g.role}<`, `>${g.line}<`, `>${g.change}<`]
   const more = p => [`data-clip="${p.id}"`, ...(p.url ? [p.url] : []), `>${p.name}<`, p.role, p.line]
   const parts = [
     `>${data.name}<`, data.role, ...urls, 'data-clip="reel"', ...data.introduction,
     `>${text.experience}<`, ...data.experience.flatMap(entry), ...data.earlier.flatMap(job),
     `>${text.projects}<`, ...data.projects.flatMap(entry),
+    `>${text.boardGames}<`, `>${data.boardGames.note}<`, ...boardGames.flatMap(boardGame),
     `>${text.ai}<`, ai.chart.name, ...ai.chart.bars.flatMap(b => [b.name, `${b.value}%`]), ...points(ai.points), ...ai.links.map(l => l.url),
     `>${text.more}<`, ...data.more.flatMap(more), `>${text.contact}<`, ...urls
   ]
@@ -70,8 +81,9 @@ test('todo lists what is missing, and --launch fails until nothing is', () => {
   const todo = (...args) => { const { status, stdout } = spawnSync('node', [join(dir, 'scripts/todo.mjs'), ...args], { encoding: 'utf8' }); return { status, lines: stdout.trim().split('\n') } }
   assert.deepEqual(todo().lines.map(l => l.split(' ')[0]), [...clips.map(c => c.id), String(clips.length)])
   for (const { id, name, game } of data.experience) assert.ok(todo().lines.some(l => l.startsWith(id) && l.includes(` ${game ?? name}: `)), id)
+  for (const { id, name } of boardGames) assert.ok(todo().lines.some(l => l.replace(/ +/g, ' ') === `${id} ${name}: needs a still`), id)
   assert.equal(todo().status, 0); assert.equal(todo('--launch').status, 1)
-  for (const { id } of clips) for (const end of ['mp4', 'jpg']) writeFileSync(join(media, `${id}.${end}`), '')
+  for (const c of clips) for (const end of ends(c)) writeFileSync(join(media, `${c.id}.${end}`), '')
   rmSync(join(media, 'melee.jpg')); rmSync(join(media, 'reel.mp4'))
   assert.deepEqual(todo('--launch').lines.slice(0, -1).map(l => l.replace(/ +/g, ' ')), ['reel Gameplay video: needs a video', 'melee Melee Combat System: needs a still'])
   assert.equal(todo('--launch').status, 1)
@@ -80,7 +92,7 @@ test('todo lists what is missing, and --launch fails until nothing is', () => {
   rmSync(dir, { recursive: true })
 })
 test('each media file has the id of a clip as its name', () => {
-  const names = new Set(clips.flatMap(c => [`public/media/${c.id}.mp4`, `public/media/${c.id}.jpg`]))
+  const names = new Set(clips.flatMap(c => ends(c).map(end => `public/media/${c.id}.${end}`)))
   assert.deepEqual(files.filter(f => f.startsWith('public/media/') && !names.has(f)), [])
 })
 test('the opening video has at most 8 MB, and each other media file stays under 2 MB', () => {

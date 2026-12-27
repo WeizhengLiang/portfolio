@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import data from '../src/data/projects.json' with { type: 'json' }
 const now = 'http://127.0.0.1:4321/', full = 'http://127.0.0.1:4322/'
-const clips: { id: string; name: string; game?: string }[] = [data.reel, ...data.experience, ...data.projects, ...data.more]
+const clips: { id: string; name: string; game?: string; alt?: string }[] = [data.reel, ...data.experience, ...data.projects, ...data.boardGames.games, ...data.more]
 const clip = (page: Page, id: string) => page.locator(`[data-clip="${id}"]`)
 const paused = (page: Page, id: string) => clip(page, id).locator('video').evaluate((v: HTMLVideoElement) => v.paused)
 const scrollThrough = (page: Page) => page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)) } })
@@ -38,26 +38,26 @@ for (const [state, url] of [['now', now], ['with all files', full]]) {
 test('each clip place shows the video, else the still, else a box with the name of the game', async ({ page }) => {
   for (const [url, folder] of [[now, 'public'], [full, '.stand-in/public']]) {
     await page.goto(url)
-    for (const { id, name, game = name } of clips) {
+    for (const { id, name, game = name, alt = `Gameplay of ${game}` } of clips) {
       const [video, still] = ['mp4', 'jpg'].map(end => existsSync(`${folder}/media/${id}.${end}`)), box = clip(page, id)
       await expect(box.locator('video')).toHaveCount(video ? 1 : 0); await expect(box.locator('img')).toHaveCount(!video && still ? 1 : 0)
       if (video && still) await expect(box.locator('video')).toHaveAttribute('poster', `/media/${id}.jpg`)
       if (!video && !still) await expect(box).toHaveText(game)
-      if (video || still) await expect(box.locator('video, img')).toHaveAccessibleName(id === 'reel' ? data.reel.alt : `Gameplay of ${game}`)
+      if (video || still) await expect(box.locator('video, img')).toHaveAccessibleName(alt)
     }
   }
 })
 test('the sections and their columns follow the design at each width', async ({ page }) => {
   const { text } = data
   const lefts = (selector: string) => page.locator(selector).evaluateAll(all => new Set(all.map(e => Math.round(e.getBoundingClientRect().left))).size)
-  for (const [width, large, earlier, more] of [[1440, 2, 2, 3], [768, 2, 2, 3], [360, 1, 1, 2]]) {
+  for (const [width, large, earlier, board, more] of [[1440, 2, 2, 3, 3], [768, 2, 2, 3, 3], [360, 1, 1, 1, 2]]) {
     await page.setViewportSize({ width, height: 800 }); await page.goto(full)
-    expect(await page.getByRole('heading', { level: 2 }).allTextContents()).toEqual([text.experience, text.projects, text.ai, text.more, text.contact])
+    expect(await page.getByRole('heading', { level: 2 }).allTextContents()).toEqual([text.experience, text.projects, text.boardGames, text.ai, text.more, text.contact])
     // The clip or the chart is the first part of a large entry, on the left or, on a phone, above the text.
     expect(await page.locator('.entry').count()).toBe(data.experience.length + data.projects.length + 1)
     expect(await lefts('.entry > *')).toBe(large)
     expect(await page.locator('.entry').evaluateAll(all => all.every(e => e.firstElementChild!.matches('.clip, .chart')))).toBe(true)
-    expect(await lefts('.earlier > li')).toBe(earlier); expect(await lefts('.more > li')).toBe(more)
+    expect(await lefts('.earlier > li')).toBe(earlier); expect(await lefts('.board > li')).toBe(board); expect(await lefts('.more > li')).toBe(more)
   }
   await expect(page.locator('.earlier .clip')).toHaveCount(0)
 })
@@ -67,6 +67,22 @@ test('the lead is bold and larger than the points, and the labels are quiet', as
   const [lead, point, label] = [await look('.entry .lead'), await look('.points li'), await look('.entry h4')]
   expect(lead.weight).toBe('700'); expect(lead.size).toBeGreaterThan(point.size)
   expect(label.weight).toBe('400'); expect(label.color).not.toBe(point.color)
+})
+test('each board game shows its picture, name, role, idea and change, and only the role and the change are quiet', async ({ browser }) => {
+  const { note, games } = data.boardGames
+  for (const colorScheme of ['light', 'dark'] as const) {
+    const page = await (await browser.newContext({ colorScheme })).newPage(); await page.goto(full)
+    const color = (selector: string) => page.locator(selector).first().evaluate(e => getComputedStyle(e).color)
+    const text = await color('body'), soft = await color('.entry h4'); expect(soft).not.toBe(text)
+    await expect(page.locator('section', { has: page.locator('.board') }).locator('h2 + p')).toHaveText(note)
+    await expect(page.locator('.board > li')).toHaveCount(games.length)
+    for (const [i, { id, name, role, line, change, alt }] of games.entries()) {
+      const parts = await page.locator('.board > li').nth(i).evaluate(li => [...li.children].map(e => ({ text: e.textContent!.trim(), color: getComputedStyle(e).color, top: e.getBoundingClientRect().top })))
+      expect(parts.map(p => p.text), id).toEqual(['', name, role, line, change]); expect(parts.map(p => p.top), id).toEqual(parts.map(p => p.top).sort((a, b) => a - b))
+      expect(parts.slice(1).map(p => p.color), id).toEqual([text, soft, text, soft])
+      await expect(clip(page, id).locator('img')).toHaveAttribute('alt', alt)
+    }
+  }
 })
 test('the button of the opening video stands below it at the right, and the other buttons stay inside their clips', async ({ page }) => {
   for (const width of [1440, 360]) {

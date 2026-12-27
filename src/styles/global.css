@@ -49,10 +49,14 @@ dl{display:grid;grid-template-columns:96px minmax(0,1fr);margin-top:24px}dt{font
 .chart li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:24px}
 .track{flex-basis:100%;background:var(--box)}.bar{display:block;height:20px;background:var(--text)}
 
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}
-.more h3{font-size:20px;line-height:1.3;margin:14px 0 6px}
-.more>li>p{font-size:16px;line-height:1.4}.more p+p{margin-top:4px}
-.more .clip button{min-width:60px;min-height:32px;padding:0 10px}
+h2:has(+.note){margin-bottom:12px}.note{margin-bottom:48px}
+
+/* Board games and More games. */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}
+.grid h3{font-size:20px;line-height:1.3;margin:14px 0 6px}
+.grid>li>p{font-size:16px;line-height:1.4}.grid p+p{margin-top:4px}.board p+p{margin-top:12px}
+.grid .clip button{min-width:60px;min-height:32px;padding:0 10px}
+.soft{color:var(--soft)}
 
 footer h2{margin-bottom:12px}
 
@@ -63,5 +67,6 @@ footer h2{margin-bottom:12px}
   .role{font-size:20px}
   .introduction,.entry,.earlier{grid-template-columns:minmax(0,1fr);gap:24px}.introduction img{width:50%}.introduction .lead{font-size:24px}
   .entry+.entry,.earlier{margin-top:72px}
+  .note{margin-bottom:32px}.board{grid-template-columns:minmax(0,1fr);gap:40px}
   .more{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}
 }
