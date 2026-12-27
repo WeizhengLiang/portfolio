@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 const data = JSON.parse(readFileSync('src/data/projects.json', 'utf8'))
-const entries = [...data.experience, ...data.projects], boardGames = data.boardGames.games, clips = [data.reel, ...entries, ...boardGames, ...data.more]
+const entries = [...data.experience, ...data.projects, ...data.ai.projects], boardGames = data.boardGames.games, clips = [data.reel, ...entries, ...boardGames, ...data.more]
 // A board game has only a still. Every other clip has a video too.
 const ends = clip => boardGames.includes(clip) ? ['jpg'] : ['mp4', 'jpg']
 // The page has a clip place only for a clip with a file. The board games show their pictures only when each one has one.
@@ -25,6 +25,9 @@ test('each entry has the parts that the page needs, and one to three points in a
     assert.deepEqual(Object.keys(job).filter(k => !['line', 'links', 'lang'].includes(k)), ['name', 'role', 'place', 'dates'], job.name)
     if (job.links) assert.ok(named(job.links, 'url'), job.name)
   }
+})
+test('AI has its parts in the order of the page', () => {
+  assert.deepEqual(Object.keys(data.ai), ['projects', 'chart', 'points', 'links'])
 })
 test('the board games have a note, and each one has the parts that the page needs', () => {
   assert.deepEqual(Object.keys(data.boardGames), ['note', 'games']); assert.ok(data.boardGames.note)
@@ -60,7 +63,7 @@ test('the built page shows everything in the agreed order', () => {
     `>${data.name}<`, data.role, ...urls, ...clip(data.reel), ...data.introduction,
     ...band('experience'), ...data.experience.flatMap(entry), ...data.earlier.flatMap(job),
     ...band('projects'), ...data.projects.flatMap(entry),
-    ...band('ai'), ai.chart.name, ...ai.chart.bars.flatMap(b => [b.name, `${b.value}%`]), ...points(ai.points), ...ai.links.map(l => l.url),
+    ...band('ai'), ...ai.projects.flatMap(entry), ai.chart.name, ...ai.chart.bars.flatMap(b => [b.name, `${b.value}%`]), ...points(ai.points), ...ai.links.map(l => l.url),
     ...band('boardGames'), `>${data.boardGames.note}<`, ...boardGames.flatMap(boardGame),
     ...band('more'), ...data.more.flatMap(more), `>${text.contact}<`, ...urls
   ]

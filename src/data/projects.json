@@ -181,6 +181,23 @@
     ]
   },
   "ai": {
+    "projects": [
+      {
+        "id": "salt-storm",
+        "name": "After the Salt Storm",
+        "line": "A detective game in the browser. A storm breaks a building, and the rubble holds the clues.",
+        "facts": [{ "name": "Role", "value": "Director of a team of AI agents" }, { "name": "State", "value": "In development, 2026" }, { "name": "Made with", "value": "TypeScript, WebGPU" }],
+        "lead": "Set the goals and the limits, approved the plan, and decided what was ready. AI agents wrote the code.",
+        "engineering": [
+          {
+            "name": "Way of working",
+            "text": "Each agent gets one task with a list of checks. Automatic tests and a second AI reviewer look at a change before it is merged."
+          },
+          { "name": "Clues that never lie", "text": "Each collapse is a recorded physics run, so every player finds the same evidence." }
+        ],
+        "links": [{ "name": "Built with Agent Kit", "url": "https://github.com/WeizhengLiang/agent-kit" }]
+      }
+    ],
     "chart": {
       "name": "Win rate against the hardest bot",
       "bars": [{ "name": "Learned from recorded matches", "value": 26.5 }, { "name": "After reinforcement learning", "value": 45.4 }]

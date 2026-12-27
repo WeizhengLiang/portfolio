@@ -2,10 +2,10 @@ import { existsSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import data from '../src/data/projects.json' with { type: 'json' }
-type Clip = { id: string; name: string; game?: string; alt?: string }
+type Clip = { id: string; name: string; game?: string; alt?: string; design?: unknown }
 type Job = { name: string; role: string; place: string; dates: string; line?: string; links?: { name: string; url: string }[] }
 const now = 'http://127.0.0.1:4321/', full = 'http://127.0.0.1:4322/', none = 'http://127.0.0.1:4323/'
-const large: Clip[] = [...data.experience, ...data.projects], boardGames: Clip[] = data.boardGames.games, more: Clip[] = data.more
+const large: Clip[] = [...data.experience, ...data.projects, ...data.ai.projects], boardGames: Clip[] = data.boardGames.games, more: Clip[] = data.more
 const clips: Clip[] = [data.reel, ...large, ...boardGames, ...more]
 const has = (folder: string, { id }: Clip, end: string) => existsSync(`${folder}/media/${id}.${end}`)
 // The clips that a page shows. The board games show their pictures only when each one has one.
@@ -71,20 +71,25 @@ for (const [state, url, folder] of [['now', now, 'public'], ['with all files', f
           return { inner, parts: Object.fromEntries(['h3', '.line', '.facts', '.clip', '.lead', 'h4', 'dl', '.links'].map(s => [s, [...article.querySelectorAll(s)].map(box)])) }
         })
         const [name] = parts.h3, [line] = parts['.line'], [facts] = parts['.facts'], [box] = parts['.clip'], [lead] = parts['.lead'], [engineering, design] = parts.h4, [award] = parts.dl, [links] = parts['.links']
+        // An entry may have no "Design". "Engineering" is then its last group.
+        const groups = design ? [engineering, design] : [engineering], last = groups.at(-1)!
+        expect(Boolean(design), at).toBe(Boolean(entry.design))
         for (const b of [name, line, facts]) { expect(b.left, at).toBeCloseTo(inner.left, 0); expect(b.width, at).toBeCloseTo(inner.width, 0) }
         expect(line.top, at).toBeGreaterThanOrEqual(name.bottom); expect(facts.top, at).toBeGreaterThanOrEqual(line.bottom)
         expect(Boolean(box), at).toBe(places.includes(entry))
         const start = box && phone ? box.bottom : facts.bottom
-        for (const b of [lead, engineering, design, links]) expect(b.top, at).toBeGreaterThan(start)
-        expect(engineering.top, at).toBeGreaterThanOrEqual(lead.bottom); expect(links.top, at).toBeGreaterThan(design.bottom)
-        if (award) { expect(award.top, at).toBeGreaterThan(design.bottom); expect(links.top, at).toBeGreaterThanOrEqual(award.bottom) }
+        for (const b of [lead, ...groups, links]) expect(b.top, at).toBeGreaterThan(start)
+        expect(engineering.top, at).toBeGreaterThanOrEqual(lead.bottom); expect(links.top, at).toBeGreaterThan(last.bottom)
+        if (award) { expect(award.top, at).toBeGreaterThan(last.bottom); expect(links.top, at).toBeGreaterThanOrEqual(award.bottom) }
         if (box) expect(box.left, at).toBeCloseTo(inner.left, 0)
         if (box && !phone) {
           expect(lead.left, at).toBeGreaterThan(box.right); expect(lead.top, at).toBeCloseTo(box.top, 0)
-          for (const b of [engineering, design, links]) expect(b.left, at).toBeCloseTo(lead.left, 0)
+          for (const b of [...groups, links]) expect(b.left, at).toBeCloseTo(lead.left, 0)
           if (width === 1440) expect(box.width, at).toBeGreaterThan(lead.width)
         } else for (const b of [lead, links]) { expect(b.left, at).toBeCloseTo(inner.left, 0); expect(b.width, at).toBeCloseTo(inner.width, 0) }
-        // Without a clip, the two groups are columns of equal width. Beside a clip or on a phone, one follows the other.
+        // Without a clip, the two groups are columns of equal width, and one group alone keeps the left column. Beside a clip or on a phone, one follows the other.
+        if (!box && !phone) { expect(engineering.left, at).toBeCloseTo(inner.left, 0); expect(engineering.width, at).toBeLessThan(inner.width / 2) }
+        if (!design) continue
         expect(design.width, at).toBeCloseTo(engineering.width, 0)
         if (!box && !phone) { expect(design.left, at).toBeGreaterThan(engineering.right); expect(design.top, at).toBeCloseTo(engineering.top, 0) }
         else { expect(design.left, at).toBeCloseTo(engineering.left, 0); expect(design.top, at).toBeGreaterThan(engineering.bottom) }
@@ -183,7 +188,7 @@ test('each section starts with a band as wide as the window, with its title and 
     }
   }
 })
-test('each large entry, and the content of AI, stands alone in a frame with a thin gray line on all four sides', async ({ browser }) => {
+test('each large entry, and the chart of AI with its text, stands alone in a frame with a thin gray line on all four sides', async ({ browser }) => {
   for (const [colorScheme, gray] of [['light', 'rgb(184, 184, 184)'], ['dark', 'rgb(74, 74, 74)']] as const) for (const width of [1440, 360]) {
     const page = await (await browser.newContext({ colorScheme, viewport: { width, height: 800 } })).newPage(); await page.goto(now)
     const frames = await page.locator('main *').evaluateAll(all => all.filter(e => { const { borderLeftWidth, borderRightWidth } = getComputedStyle(e); return borderLeftWidth !== '0px' || borderRightWidth !== '0px' }).map(e => {
@@ -192,11 +197,11 @@ test('each large entry, and the content of AI, stands alone in a frame with a th
     }))
     expect(frames.map(f => f.names)).toEqual([...large.map(e => [e.name]), []]); expect(frames.map(f => f.chart)).toEqual([...large.map(() => 0), 1])
     for (const f of frames) { expect(f.line).toEqual(['1px', 'solid', gray]); expect(f.space).toBeGreaterThanOrEqual(width === 360 ? 16 : 32); expect(f.nested).toBe(false) }
-    await expect(page.locator('#ai > :not(.band) > *')).toHaveCount(1)
+    await expect(page.locator('#ai > :not(.band) > *')).toHaveCount(data.ai.projects.length + 1)
   }
 })
 test('the facts are one quiet line with dots between them, and no line of facts starts with a dot', async ({ page }) => {
-  await page.goto(now); const entries = [...data.experience, ...data.projects], soft = await page.locator('.entry h4').first().evaluate(e => getComputedStyle(e).color)
+  await page.goto(now); const entries = [...data.experience, ...data.projects, ...data.ai.projects], soft = await page.locator('.entry h4').first().evaluate(e => getComputedStyle(e).color)
   for (const [i, e] of entries.entries()) {
     const facts = page.locator('article .facts').nth(i)
     await expect(facts).toHaveText(e.facts.map(f => f.value).join(' · ')); await expect(facts).toHaveCSS('color', soft)
