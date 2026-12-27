@@ -1,21 +1,20 @@
 ---
-// Shows the video of a game. Without a video it shows the still, and without both a gray box with the name of the game.
+// Shows the video of a game. Without a video it shows the still, and without both nothing.
 // `name` is the name of the entry. `game` is there when the entry has another name, such as the name of a studio.
 import { publicDir } from 'astro:config/server'
 import data from '../data/projects.json'
 import { media } from '../lib/media.mjs'
-import Text from './Text.astro'
-interface Props { id: string; name: string; game?: string; lang?: string; alt?: string }
-const { id, name, game = name, lang, alt = `${data.text.gameplay} ${game}` } = Astro.props
+interface Props { id: string; name: string; game?: string; alt?: string }
+const { id, name, game = name, alt = `${data.text.gameplay} ${game}` } = Astro.props
 const { video, still } = media(id, publicDir)
 const { play, pause } = data.text
 ---
-<div class="clip" data-clip={id}>
+{(video || still) && <div class="clip" data-clip={id}>
   {video ? <>
     <video id={`clip-${id}`} src={`/media/${id}.mp4`} poster={still ? `/media/${id}.jpg` : undefined} aria-label={alt} muted loop playsinline controls preload="none"></video>
     <button type="button" hidden aria-describedby={`clip-${id}`} data-play={play} data-pause={pause}>{play}</button>
-  </> : still ? <img src={`/media/${id}.jpg`} alt={alt} /> : <p><Text text={game} lang={lang} /></p>}
-</div>
+  </> : <img src={`/media/${id}.jpg`} alt={alt} />}
+</div>}
 <script>
   // Videos play only on screen. A video that the visitor paused stays paused. Without JavaScript, the browser's own controls show.
   const calm = matchMedia('(prefers-reduced-motion: reduce)')

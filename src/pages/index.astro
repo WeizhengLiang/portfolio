@@ -1,15 +1,20 @@
 ---
 import { Image } from 'astro:assets'
+import { publicDir } from 'astro:config/server'
 import me from '../assets/me.jpg'
 import Clip from '../components/Clip.astro'
 import Entry from '../components/Entry.astro'
 import Points from '../components/Points.astro'
 import Text from '../components/Text.astro'
 import data from '../data/projects.json'
+import { media } from '../lib/media.mjs'
 import '../styles/global.css'
+type Job = { name: string; lang?: string; role: string; place: string; dates: string; line?: string; links?: { name: string; url: string }[] }
 type More = { id: string; name: string; lang?: string; role: string; line: string; url?: string }
 const { name, role, title, links, reel, introduction, photo, text, boardGames, ai } = data
-const more: More[] = data.more
+const earlier: Job[] = data.earlier, more: More[] = data.more
+// One picture alone would leave holes above the other games, so the board games show all pictures or none.
+const pictures = boardGames.games.every(g => media(g.id, publicDir).still)
 const [lead, ...rest] = introduction
 const url = new URL(Astro.url.pathname, Astro.site)
 ---
@@ -40,7 +45,17 @@ const url = new URL(Astro.url.pathname, Astro.site)
       <section aria-labelledby="experience">
         <h2 id="experience">{text.experience}</h2>
         {data.experience.map(e => <Entry {...e} />)}
-        <ul class="earlier">{data.earlier.map(j => <li><h3>{j.name}</h3><p>{j.role}</p><p>{j.place}, {j.dates}</p></li>)}</ul>
+        <ul class="earlier">
+          {earlier.map(j => (
+            <li>
+              <h3><Text text={j.name} lang={j.lang} /></h3>
+              <p>{j.role}</p>
+              <p>{j.place}, {j.dates}</p>
+              {j.line && <p><Text text={j.line} lang={j.lang} /></p>}
+              {j.links && <ul class="links">{j.links.map(l => <li><a href={l.url}>{l.name}</a></li>)}</ul>}
+            </li>
+          ))}
+        </ul>
       </section>
       <section aria-labelledby="projects">
         <h2 id="projects">{text.projects}</h2>
@@ -52,7 +67,7 @@ const url = new URL(Astro.url.pathname, Astro.site)
         <ul class="grid board">
           {boardGames.games.map(g => (
             <li>
-              <Clip id={g.id} name={g.name} alt={g.alt} />
+              {pictures && <Clip id={g.id} name={g.name} alt={g.alt} />}
               <h3>{g.name}</h3>
               <p class="soft">{g.role}</p>
               <p>{g.line}</p>
@@ -79,7 +94,7 @@ const url = new URL(Astro.url.pathname, Astro.site)
         <ul class="grid more">
           {more.map(p => (
             <li>
-              <Clip id={p.id} name={p.name} lang={p.lang} />
+              <Clip id={p.id} name={p.name} />
               <h3>{p.url ? <a href={p.url}><Text text={p.name} lang={p.lang} /></a> : <Text text={p.name} lang={p.lang} />}</h3>
               <p>{p.role}</p>
               <p>{p.line}</p>

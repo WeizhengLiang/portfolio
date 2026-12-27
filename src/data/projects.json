@@ -3,7 +3,7 @@
   "role": "Gameplay Programmer and Technical Designer",
   "title": "Weizheng Liang, gameplay programmer and technical designer",
   "links": [
-    { "name": "Resume", "url": "https://weizhengliang.github.io/file/WEIZHENG%20LIANG%20RESUME.pdf" },
+    { "name": "Resume", "url": "https://weizhengliang.github.io/Weizheng_Liang_Resume.pdf" },
     { "name": "GitHub", "url": "https://github.com/WeizhengLiang" },
     { "name": "LinkedIn", "url": "https://www.linkedin.com/in/weizhengliang" }
   ],
@@ -36,7 +36,7 @@
       "facts": [{ "name": "Role", "value": "Co-founder, Technical Designer" }, { "name": "Dates", "value": "Jul 2026 – Dec 2026" }, { "name": "Made with", "value": "Godot, C#" }],
       "lead": "Led the engineering: the game rules, the saves, the content pipeline and the designers’ tools.",
       "engineering": [
-        { "name": "Architecture", "text": "Redesigned the battle engine as 21 modules in 10 layers. A test stops any change that breaks the design." },
+        { "name": "Architecture", "text": "Redesigned the battle engine as 21 modules in 10 layers. A test fails when a module uses one that it should not." },
         {
           "name": "Engine and screen contract",
           "text": "Wrote and maintained the agreement between the engine and every game screen, so a teammate could build the screens without touching the rules."
@@ -51,22 +51,48 @@
         { "name": "Dodging", "text": "Enemies keep the target they planned, so stepping out of reach makes the attack miss." }
       ],
       "links": [{ "name": "Studio site", "url": "https://masterworks-studios.com/" }]
-    },
-    {
-      "id": "wudao-fengyun",
-      "name": "灵鹤科技",
-      "game": "武道风云",
-      "lang": "zh-Hans",
-      "line": "武道风云, a mobile auto battler published on TapTap.",
-      "facts": [{ "name": "Role", "value": "Internship" }, { "name": "Place", "value": "Hangzhou" }],
-      "links": [{ "name": "Game page", "url": "https://www.taptap.cn/app/312927" }]
     }
   ],
   "earlier": [
-    { "name": "Shanghai Bamboo", "role": "Software Engineer Intern", "place": "Shanghai", "dates": "Aug 2023 – Feb 2024" },
+    {
+      "name": "XR Lab, USC Iovine and Young Academy",
+      "role": "Research Assistant",
+      "place": "Los Angeles",
+      "dates": "Jan 2026 – Jun 2026",
+      "line": "Connected Unity projects to Apple Vision Pro and Meta Quest 3. Recorded motion capture in Vicon Shogun and cleaned up the data. Tutored students in Unity and XR."
+    },
+    {
+      "name": "Linghe Tech.",
+      "lang": "zh-Hans",
+      "role": "Software Engineer Intern",
+      "place": "Hangzhou",
+      "dates": "Nov 2023 – Feb 2024",
+      "line": "Wudao Fengyun (武道风云), a mobile auto battler published on TapTap.",
+      "links": [{ "name": "Game page", "url": "https://www.taptap.cn/app/312927" }]
+    },
+    { "name": "Shanghai Bamboo", "role": "Software Engineer Intern", "place": "Shanghai", "dates": "Aug 2023 – Nov 2023" },
     { "name": "Bilin Planet", "role": "Software Engineer Intern", "place": "Shenzhen", "dates": "Feb 2023 – Apr 2023" }
   ],
   "projects": [
+    {
+      "id": "doodle-cards",
+      "name": "Doodle Cards",
+      "line": "Draw a card on your phone, then watch it battle on the big screen.",
+      "facts": [{ "name": "Role", "value": "Technical Director" }, { "name": "Team", "value": "Student team, 2026" }, { "name": "Made with", "value": "TypeScript, Svelte, Bun" }],
+      "lead": "Led the technical side: the structure, the shared screen, and how the game survives a bad connection.",
+      "engineering": [
+        {
+          "name": "Rejoin system",
+          "text": "Returns a phone to the same round, and restores drawings and battles on the big screen. 130 tests cover lost connections and early exits."
+        },
+        { "name": "Architecture", "text": "Split the state of the browser app into nine modules behind one interface, and led the shared screen that three teammates added to." }
+      ],
+      "design": [
+        { "name": "Opening deal", "text": "Cards travel from the big screen to each phone. New players learn where to look without reading a rule." },
+        { "name": "Comebacks", "text": "The Play of the Game can go to a comeback, not only to the biggest score." }
+      ],
+      "links": [{ "name": "Play", "url": "https://doodle-cards.fly.dev/" }, { "name": "Trailer", "url": "https://www.youtube.com/watch?v=9amC5TIQ2rg" }]
+    },
     {
       "id": "all-good-things",
       "name": "All Good Things",
@@ -86,25 +112,6 @@
       ],
       "award": "Audience Choice for Experimental Design, USC Games Expo 2026",
       "links": [{ "name": "Game page", "url": "https://wangbern.github.io/Scheherazade-Games/allgoodthings/" }]
-    },
-    {
-      "id": "doodle-cards",
-      "name": "Doodle Cards",
-      "line": "Draw a card on your phone, then watch it battle on the big screen.",
-      "facts": [{ "name": "Role", "value": "Technical Director" }, { "name": "Team", "value": "Student team, 2026" }, { "name": "Made with", "value": "TypeScript, Svelte, Bun" }],
-      "lead": "Led the technical side: the structure, the shared screen, and how the game survives a bad connection.",
-      "engineering": [
-        {
-          "name": "Rejoin system",
-          "text": "Returns a phone to the same round, and restores drawings and battles on the big screen. 130 tests cover lost connections and early exits."
-        },
-        { "name": "Architecture", "text": "Split the app into nine modules behind one interface, and led the shared screen that three teammates added to." }
-      ],
-      "design": [
-        { "name": "Opening deal", "text": "Cards travel from the big screen to each phone. New players learn where to look without reading a rule." },
-        { "name": "Comebacks", "text": "The Play of the Game can go to a comeback, not only to the biggest score." }
-      ],
-      "links": [{ "name": "Play", "url": "https://doodle-cards.fly.dev/" }, { "name": "Trailer", "url": "https://www.youtube.com/watch?v=9amC5TIQ2rg" }]
     },
     {
       "id": "masterworks-of-horror",
@@ -185,7 +192,6 @@
     "links": [{ "name": "Agent Kit", "url": "https://github.com/WeizhengLiang/agent-kit" }]
   },
   "more": [
-    { "id": "remfall", "name": "Remfall", "role": "Engineer", "line": "First networking base for two-player co-op." },
     {
       "id": "polyspell",
       "name": "PolySpell",
@@ -220,6 +226,7 @@
       "role": "Solo project, animations from an asset pack",
       "line": "Attacks you can interrupt.",
       "url": "https://github.com/WeizhengLiang/melee-combat-system"
-    }
+    },
+    { "id": "remfall", "name": "Remfall", "role": "Engineer", "line": "First networking base for two-player co-op." }
   ]
 }

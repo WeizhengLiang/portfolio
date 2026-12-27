@@ -63,9 +63,6 @@ components:
   clip-button:
     backgroundColor: "{colors.page}"
     textColor: "{colors.primary}"
-  empty-clip:
-    backgroundColor: "{colors.box}"
-    textColor: "{colors.primary}"
   group-label:
     textColor: "{colors.soft}"
     typography: "{typography.small}"
@@ -89,7 +86,7 @@ The games are the only color on the page. Everything else is text and space.
 - Black text on white. In dark mode, light text on near black. The theme follows the visitor's system.
 - **Link** is the one color. Only links and the keyboard focus use it.
 - **Soft** is a quieter text color. Only the labels "Engineering" and "Design", and the role and the change of a board game, use it.
-- **Box** fills a clip place that has no video and no still, and the empty part of a chart bar.
+- **Box** fills only the empty part of a chart bar.
 
 ## Typography
 
@@ -99,10 +96,11 @@ The design rule `overused-font` rejects Lato. The owner chose Lato, so `scripts/
 
 ## Layout
 
-The page is one column, at most 1120px wide, in this order: name, video, introduction, Experience, Projects, Board games, AI, More games, Contact.
+The page is one column, at most 1120px wide, in this order: name, video, introduction, Experience, Projects, Board games, AI, More games, Contact. Without the video, the introduction follows the name.
 
 - A large entry, in Experience or Projects, has the clip on the left and the text on the right. On a phone, the clip is above the text.
-- The earlier jobs stand below the large entries of Experience, in two columns, and in one on a phone. They have no clip.
+- Without a clip, a large entry has two columns of equal width. The left one holds the name, the line, the facts and the lead. The right one holds "Engineering", "Design", the award and the links. On a phone, the right part follows the left part.
+- The earlier jobs stand below the large entries of Experience, in two columns, and in one on a phone. They have no clip. A job may have a line and links below its dates.
 - Board games start with a note about all of them. The games stand below it in three columns, and in one on a phone.
 - AI looks like a large entry, with a chart in the place of the clip.
 - More games are a grid with three columns, and two on a phone. A phone is at most 640px wide.
@@ -110,8 +108,9 @@ The page is one column, at most 1120px wide, in this order: name, video, introdu
 
 ## Clips
 
+- A clip place exists only when it has a video or a still. A game without both shows its text alone, never a gray box.
 - Every clip place is 16:9 and has square corners. A video with another shape is cropped to fit.
-- A board game has a picture in its clip place, never a video. The picture has its own description.
+- A board game has a picture in its clip place, never a video. The picture has its own description. The pictures show only when all board games have one.
 - Videos have no sound, repeat, and play only on screen. Nothing else on the page moves.
 - The button sits in the lower right corner of the video, in the colors of the page.
 - The opening video has captions, so its button stands below the video, at the right.
