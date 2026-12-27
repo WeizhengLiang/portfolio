@@ -5,7 +5,7 @@ import { LocalLinter, Dialect } from 'harper.js'
 import { binary } from 'harper.js/binary'
 const MAX_WORDS = 32
 // Names and game words that the dictionary does not know.
-const KNOWN = 'Weizheng Liang USC Remfall PolySpell Dungball'.split(' ')
+const KNOWN = 'Weizheng Liang USC TapTap Bilin Remfall PolySpell Dungball'.split(' ')
 const linter = new LocalLinter({ binary, dialect: Dialect.American })
 await linter.setup(); await linter.importWords(KNOWN)
 const rules = await linter.getLintConfig()
@@ -14,8 +14,8 @@ let bad = 0
 const seen = new Set()
 for await (const file of glob('dist/**/*.html')) {
   const html = readFileSync(file, 'utf8').replace(/<(script|style|svg|head)[\s\S]*?<\/\1>/g, '')
-  for (const [, , inner] of html.matchAll(/<(p|h1|h2|h3|h4|dt|dd|legend|label|li)\b[^>]*>((?:(?!<(?:p|h1|h2|h3|h4|dt|dd|li|ul|div)\b)[\s\S])*?)<\/\1>/g)) {
-    const text = inner.replace(/<br[^>]*>|<\/strong> (?=[A-Z])|<\/b>|<\/a>(?=<a)/g, '. ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&#34;|&quot;/g, '"').replace(/\s+/g, ' ').trim()
+  for (const [, , inner] of html.matchAll(/<(p|h1|h2|h3|h4|dt|dd|th|td|figcaption|legend|label|li)\b[^>]*>((?:(?!<(?:p|h1|h2|h3|h4|dt|dd|li|ul|div)\b)[\s\S])*?)<\/\1>/g)) {
+    const text = inner.replace(/<br[^>]*>|<\/b>|<\/a>(?=<a)/g, '. ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&#34;|&quot;/g, '"').replace(/\s+/g, ' ').trim()
     if (!text || seen.has(text)) continue
     seen.add(text)
     for (const s of text.split(/(?<=[.?!])\s+/)) if (s.split(' ').length > MAX_WORDS) { bad++; console.log(`${file}: ${s.split(' ').length} words: ${s}`) }

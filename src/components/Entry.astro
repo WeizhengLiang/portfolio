@@ -1,0 +1,28 @@
+---
+// One large entry in Experience or Projects. A part that the entry does not have leaves nothing on the page.
+import type { ComponentProps } from 'astro/types'
+import data from '../data/projects.json'
+import Clip from './Clip.astro'
+import Points from './Points.astro'
+import Text from './Text.astro'
+type List = ComponentProps<typeof Points>['points']
+interface Props {
+  id: string; name: string; game?: string; lang?: string; line: string; facts: { name: string; value: string }[]
+  lead?: string; engineering?: List; design?: List; award?: string; links: { name: string; url: string }[]
+}
+const { id, name, game, lang, line, facts, lead, engineering, design, award, links } = Astro.props
+const { text } = data
+---
+<article class="entry">
+  <Clip id={id} name={name} game={game} lang={lang} />
+  <div>
+    <h3><Text text={name} lang={lang} /></h3>
+    <p class="line"><Text text={line} lang={lang} /></p>
+    <table><tbody>{facts.map(f => <tr><th scope="row">{f.name}</th><td>{f.value}</td></tr>)}</tbody></table>
+    {lead && <p class="lead">{lead}</p>}
+    {engineering && <><h4>{text.engineering}</h4><Points points={engineering} /></>}
+    {design && <><h4>{text.design}</h4><Points points={design} /></>}
+    {award && <dl><dt>{text.award}</dt><dd>{award}</dd></dl>}
+    <ul class="links">{links.map(l => <li><a href={l.url}>{l.name}</a></li>)}</ul>
+  </div>
+</article>

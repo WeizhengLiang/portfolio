@@ -9,49 +9,79 @@
   ],
   "reel": { "id": "reel", "name": "Gameplay video", "alt": "One minute of gameplay from twelve projects" },
   "introduction": [
-    "I build game systems, and the tools that let designers change them without me.",
-    "I study game design and development at USC and graduate in May 2028. Before that, I studied computer science at Rutgers. I am looking for a Summer 2027 internship."
+    "Game systems, designer tools and game AI.",
+    "Studying game design and development at USC, graduating in May 2028. Studied computer science at Rutgers before that. Looking for a Summer 2027 internship."
   ],
   "photo": "Weizheng smiling by the water, with the Statue of Liberty far behind",
   "text": {
-    "main": "Selected projects",
+    "experience": "Experience",
+    "projects": "Projects",
+    "ai": "AI",
     "more": "More games",
     "contact": "Contact",
-    "role": "Role",
-    "team": "Team",
-    "madeWith": "Made with",
-    "did": "What I did",
+    "engineering": "Engineering",
+    "design": "Design",
     "award": "Award",
     "pause": "Pause",
     "play": "Play",
     "gameplay": "Gameplay of"
   },
-  "main": [
+  "experience": [
     {
       "id": "last-page",
-      "name": "The Last Page",
-      "line": "A tactical card game on hex maps.",
-      "role": "Co-founder, Technical Designer",
-      "team": "Masterworks Studios, 2026",
-      "madeWith": "Godot, C#",
-      "did": [
-        "Led the restructuring of the battle code into 21 modules, so one part can change without breaking the others.",
-        "Built the tools that turn the designers’ spreadsheets into cards, rules and enemies.",
-        "Made a test battle save 79% smaller by storing what players did, not the whole battle."
+      "name": "Masterworks Studios",
+      "game": "The Last Page",
+      "line": "The Last Page, a tactical card game on hex maps.",
+      "facts": [{ "name": "Role", "value": "Co-founder, Technical Designer" }, { "name": "Dates", "value": "Jul 2026 – Dec 2026" }, { "name": "Made with", "value": "Godot, C#" }],
+      "lead": "Led the engineering: the game rules, the saves, the content pipeline and the designers’ tools.",
+      "engineering": [
+        { "name": "Architecture", "text": "Redesigned the battle engine as 21 modules in 10 layers. A test stops any change that breaks the design." },
+        {
+          "name": "Engine and screen contract",
+          "text": "Wrote and maintained the agreement between the engine and every game screen, so a teammate could build the screens without touching the rules."
+        },
+        { "name": "Saves and replay", "text": "Any battle can be replayed from its starting point and the player’s moves. That made a test save 79% smaller." }
+      ],
+      "design": [
+        {
+          "name": "Designer tools",
+          "text": "Designers write cards, enemies and rules in spreadsheets. The importer names every mistake by its cell before it can reach the game."
+        },
+        { "name": "Dodging", "text": "Enemies keep the target they planned, so stepping out of reach makes the attack miss." }
       ],
       "links": [{ "name": "Studio site", "url": "https://masterworks-studios.com/" }]
     },
     {
+      "id": "wudao-fengyun",
+      "name": "灵鹤科技",
+      "game": "武道风云",
+      "lang": "zh-Hans",
+      "line": "武道风云, a mobile auto battler published on TapTap.",
+      "facts": [{ "name": "Role", "value": "Internship" }, { "name": "Place", "value": "Hangzhou" }],
+      "links": [{ "name": "Game page", "url": "https://www.taptap.cn/app/312927" }]
+    }
+  ],
+  "earlier": [
+    { "name": "Shanghai Bamboo", "role": "Software Engineer Intern", "place": "Shanghai", "dates": "Aug 2023 – Feb 2024" },
+    { "name": "Bilin Planet", "role": "Software Engineer Intern", "place": "Shenzhen", "dates": "Feb 2023 – Apr 2023" }
+  ],
+  "projects": [
+    {
       "id": "all-good-things",
       "name": "All Good Things",
       "line": "A ballet game you play with your body and a webcam.",
-      "role": "Engineer, gameplay tools",
-      "team": "USC thesis team, 2025 – 2026",
-      "madeWith": "Unity, C#",
-      "did": [
-        "Built the sequencer that keeps poses, music, voice and animation in time across 402 steps.",
-        "Rebuilt how the game reads body movement and runs each dance.",
-        "Made a tool that lets choreographers jump to any step and test it at once."
+      "facts": [{ "name": "Role", "value": "Engineer, gameplay tools" }, { "name": "Team", "value": "USC thesis team, 2025 – 2026" }, { "name": "Made with", "value": "Unity, C#" }],
+      "lead": "Proposed, designed and built the system that runs the whole show.",
+      "engineering": [
+        { "name": "Sequencer", "text": "One system keeps poses, animation, voice and music together across 402 steps, and can wait for a pose without losing the beat." },
+        { "name": "Rebuilt core", "text": "Replaced separate timer and pose scripts with one event-driven design, and wrote the new body tracking input." }
+      ],
+      "design": [
+        { "name": "Choreographer tools", "text": "Choreographers edit timing in a spreadsheet and jump to any step to test it against the music." },
+        {
+          "name": "Practice loop",
+          "text": "Built the first version, where a player can try a missed pose again. The team extended it and used it in five sections of the show."
+        }
       ],
       "award": "Audience Choice for Experimental Design, USC Games Expo 2026",
       "links": [{ "name": "Game page", "url": "https://wangbern.github.io/Scheherazade-Games/allgoodthings/" }]
@@ -60,64 +90,77 @@
       "id": "doodle-cards",
       "name": "Doodle Cards",
       "line": "Draw a card on your phone, then watch it battle on the big screen.",
-      "role": "Technical Director",
-      "team": "Student team, 2026",
-      "madeWith": "TypeScript, Svelte, Bun",
-      "did": [
-        "Built the system that puts a phone back into the same round after it loses connection.",
-        "Created the first shared screen and led its development.",
-        "Wrote 130 tests for lost connections, returns and early exits."
+      "facts": [{ "name": "Role", "value": "Technical Director" }, { "name": "Team", "value": "Student team, 2026" }, { "name": "Made with", "value": "TypeScript, Svelte, Bun" }],
+      "lead": "Led the technical side: the structure, the shared screen, and how the game survives a bad connection.",
+      "engineering": [
+        {
+          "name": "Rejoin system",
+          "text": "Returns a phone to the same round, and restores drawings and battles on the big screen. 130 tests cover lost connections and early exits."
+        },
+        { "name": "Architecture", "text": "Split the app into nine modules behind one interface, and led the shared screen that three teammates added to." }
       ],
-      "links": [
-        { "name": "Play", "url": "https://doodle-cards.fly.dev/" },
-        { "name": "Trailer", "url": "https://www.youtube.com/watch?v=9amC5TIQ2rg" }
-      ]
+      "design": [
+        { "name": "Opening deal", "text": "Cards travel from the big screen to each phone. New players learn where to look without reading a rule." },
+        { "name": "Comebacks", "text": "The Play of the Game can go to a comeback, not only to the biggest score." }
+      ],
+      "links": [{ "name": "Play", "url": "https://doodle-cards.fly.dev/" }, { "name": "Trailer", "url": "https://www.youtube.com/watch?v=9amC5TIQ2rg" }]
+    },
+    {
+      "id": "masterworks-of-horror",
+      "name": "Masterworks of Horror",
+      "line": "A real-time card battler with the monsters of famous horror writers.",
+      "facts": [{ "name": "Role", "value": "Technical Designer" }, { "name": "Team", "value": "USC Advanced Games Project, 2026" }, { "name": "Made with", "value": "Unity, C#" }],
+      "lead": "Built how the hardest bots plan ahead, and designed cards with the team.",
+      "engineering": [
+        { "name": "Game bots", "text": "The hardest bots look two plays ahead, and use a weak card first to set up a strong one." },
+        { "name": "Replays", "text": "Made saved matches play back the same way each time." }
+      ],
+      "design": [{ "name": "Cards and tutorial", "text": "Shaped new cards for the match and built part of the tutorial." }],
+      "award": "Team invited to show the game’s AI at the 2026 IEEE Conference on Games",
+      "links": [{ "name": "Game page", "url": "https://masterworks-of-horror.itch.io/masterworks-of-horror-the-prologue" }]
     },
     {
       "id": "fly-me-2-the-stars",
       "name": "Fly Me 2 the Stars",
       "line": "A short story about a young astronaut and her camera.",
-      "role": "Technical Designer",
-      "team": "Team of 2, 2026",
-      "madeWith": "Unreal Engine 5, C++",
-      "did": [
-        "Built the photo mode. Changing the exposure reveals things you could not see before.",
-        "Made the story wait for the player, who can find each planet’s discoveries in any order.",
-        "Moved the dialogue into a spreadsheet, so scenes change without rebuilding the game."
+      "facts": [{ "name": "Role", "value": "Technical Designer" }, { "name": "Team", "value": "Team of 2, 2026" }, { "name": "Made with", "value": "Unreal Engine 5, C++" }],
+      "lead": "Designed and built how the player explores: the camera, the discoveries and the story that reacts to them.",
+      "engineering": [
+        { "name": "Photo mode", "text": "Built in C++ and Blueprints. Each photo records what it shows, and the story can react to it." },
+        { "name": "Writing tools", "text": "The dialogue lives in a spreadsheet, so scenes change without rebuilding the game." }
       ],
-      "links": [
-        { "name": "Download", "url": "https://weizhengliang.itch.io/fly-me-2-the-stars" },
-        { "name": "Trailer", "url": "https://www.youtube.com/watch?v=i3kfUX4_AG0" }
-      ]
+      "design": [
+        { "name": "Exposure", "text": "Changing the exposure reveals things that were hidden from the player." },
+        { "name": "Free order", "text": "The story waits for the player, who can find each planet’s discoveries in any order." }
+      ],
+      "links": [{ "name": "Download", "url": "https://weizhengliang.itch.io/fly-me-2-the-stars" }, { "name": "Trailer", "url": "https://www.youtube.com/watch?v=i3kfUX4_AG0" }]
     }
   ],
+  "ai": {
+    "chart": {
+      "name": "Win rate against the hardest bot",
+      "bars": [{ "name": "Learned from recorded matches", "value": 26.5 }, { "name": "After reinforcement learning", "value": 45.4 }]
+    },
+    "points": [
+      {
+        "name": "Trained AI player",
+        "text": "Trained an AI on recorded matches, then with reinforcement learning. Its win rate against the hardest bot rose from 26.5% to 45.4% over 392 matches."
+      },
+      {
+        "name": "Coding agent tests",
+        "text": "Turned real past code changes into tasks with a separate grader, so an agent cannot pass by sounding right. 329 tests cover the tools."
+      },
+      { "name": "Agent Kit", "text": "An open toolkit that takes a task through building, review and checks with Claude Code and Codex." }
+    ],
+    "links": [{ "name": "Agent Kit", "url": "https://github.com/WeizhengLiang/agent-kit" }]
+  },
   "more": [
-    {
-      "id": "masterworks-of-horror",
-      "name": "Masterworks of Horror",
-      "role": "Technical Designer",
-      "line": "Bots that plan two cards ahead.",
-      "url": "https://masterworks-of-horror.itch.io/masterworks-of-horror-the-prologue"
-    },
-    {
-      "id": "remfall",
-      "name": "Remfall",
-      "role": "Engineer",
-      "line": "First networking base for two-player co-op."
-    },
-    {
-      "id": "wudao-fengyun",
-      "name": "武道风云",
-      "lang": "zh-Hans",
-      "role": "Software Engineer Intern",
-      "line": "Shanghai Bamboo, 2023 – 2024.",
-      "url": "https://www.taptap.cn/app/312927"
-    },
+    { "id": "remfall", "name": "Remfall", "role": "Engineer", "line": "First networking base for two-player co-op." },
     {
       "id": "polyspell",
       "name": "PolySpell",
       "role": "Solo project",
-      "line": "Draw a shape to cast a spell.",
+      "line": "Close a shape early to stay safe, or wait for more power.",
       "url": "https://play.unity.com/en/games/1e487e88-1290-4639-9562-490eca0f9a66/polyspell-v01"
     },
     {
