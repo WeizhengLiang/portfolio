@@ -11,6 +11,23 @@ permissions:
 jobs:
   "ci":
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
     steps:
-      - name: Placeholder for the product's tests
-        run: echo "Replace this step with the product test command."
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - run: npm run words
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - name: Design rules
+        run: |
+          npx astro preview --host 127.0.0.1 --port 4321 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -sf -o /dev/null http://127.0.0.1:4321/
+          npm run design

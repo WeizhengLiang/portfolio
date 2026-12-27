@@ -1,0 +1,152 @@
+{
+  "name": "Weizheng Liang",
+  "role": "Gameplay Programmer and Technical Designer",
+  "title": "Weizheng Liang, gameplay programmer and technical designer",
+  "links": [
+    { "name": "Resume", "url": "https://weizhengliang.github.io/file/WEIZHENG%20LIANG%20RESUME.pdf" },
+    { "name": "GitHub", "url": "https://github.com/WeizhengLiang" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/weizhengliang" }
+  ],
+  "reel": { "id": "reel", "name": "Gameplay video", "alt": "One minute of gameplay from twelve projects" },
+  "introduction": [
+    "I build game systems, and the tools that let designers change them without me.",
+    "I study game design and development at USC and graduate in May 2028. Before that, I studied computer science at Rutgers. I am looking for a Summer 2027 internship."
+  ],
+  "photo": "Weizheng smiling by the water, with the Statue of Liberty far behind",
+  "text": {
+    "main": "Selected projects",
+    "more": "More games",
+    "contact": "Contact",
+    "role": "Role",
+    "team": "Team",
+    "madeWith": "Made with",
+    "did": "What I did",
+    "award": "Award",
+    "pause": "Pause",
+    "play": "Play",
+    "gameplay": "Gameplay of"
+  },
+  "main": [
+    {
+      "id": "last-page",
+      "name": "The Last Page",
+      "line": "A tactical card game on hex maps.",
+      "role": "Co-founder, Technical Designer",
+      "team": "Masterworks Studios, 2026",
+      "madeWith": "Godot, C#",
+      "did": [
+        "Led the restructuring of the battle code into 21 modules, so one part can change without breaking the others.",
+        "Built the tools that turn the designers’ spreadsheets into cards, rules and enemies.",
+        "Made a test battle save 79% smaller by storing what players did, not the whole battle."
+      ],
+      "links": [{ "name": "Studio site", "url": "https://masterworks-studios.com/" }]
+    },
+    {
+      "id": "all-good-things",
+      "name": "All Good Things",
+      "line": "A ballet game you play with your body and a webcam.",
+      "role": "Engineer, gameplay tools",
+      "team": "USC thesis team, 2025 – 2026",
+      "madeWith": "Unity, C#",
+      "did": [
+        "Built the sequencer that keeps poses, music, voice and animation in time across 402 steps.",
+        "Rebuilt how the game reads body movement and runs each dance.",
+        "Made a tool that lets choreographers jump to any step and test it at once."
+      ],
+      "award": "Audience Choice for Experimental Design, USC Games Expo 2026",
+      "links": [{ "name": "Game page", "url": "https://wangbern.github.io/Scheherazade-Games/allgoodthings/" }]
+    },
+    {
+      "id": "doodle-cards",
+      "name": "Doodle Cards",
+      "line": "Draw a card on your phone, then watch it battle on the big screen.",
+      "role": "Technical Director",
+      "team": "Student team, 2026",
+      "madeWith": "TypeScript, Svelte, Bun",
+      "did": [
+        "Built the system that puts a phone back into the same round after it loses connection.",
+        "Created the first shared screen and led its development.",
+        "Wrote 130 tests for lost connections, returns and early exits."
+      ],
+      "links": [
+        { "name": "Play", "url": "https://doodle-cards.fly.dev/" },
+        { "name": "Trailer", "url": "https://www.youtube.com/watch?v=9amC5TIQ2rg" }
+      ]
+    },
+    {
+      "id": "fly-me-2-the-stars",
+      "name": "Fly Me 2 the Stars",
+      "line": "A short story about a young astronaut and her camera.",
+      "role": "Technical Designer",
+      "team": "Team of 2, 2026",
+      "madeWith": "Unreal Engine 5, C++",
+      "did": [
+        "Built the photo mode. Changing the exposure reveals things you could not see before.",
+        "Made the story wait for the player, who can find each planet’s discoveries in any order.",
+        "Moved the dialogue into a spreadsheet, so scenes change without rebuilding the game."
+      ],
+      "links": [
+        { "name": "Download", "url": "https://weizhengliang.itch.io/fly-me-2-the-stars" },
+        { "name": "Trailer", "url": "https://www.youtube.com/watch?v=i3kfUX4_AG0" }
+      ]
+    }
+  ],
+  "more": [
+    {
+      "id": "masterworks-of-horror",
+      "name": "Masterworks of Horror",
+      "role": "Technical Designer",
+      "line": "Bots that plan two cards ahead.",
+      "url": "https://masterworks-of-horror.itch.io/masterworks-of-horror-the-prologue"
+    },
+    {
+      "id": "remfall",
+      "name": "Remfall",
+      "role": "Engineer",
+      "line": "First networking base for two-player co-op."
+    },
+    {
+      "id": "wudao-fengyun",
+      "name": "武道风云",
+      "lang": "zh-Hans",
+      "role": "Software Engineer Intern",
+      "line": "Shanghai Bamboo, 2023 – 2024.",
+      "url": "https://www.taptap.cn/app/312927"
+    },
+    {
+      "id": "polyspell",
+      "name": "PolySpell",
+      "role": "Solo project",
+      "line": "Draw a shape to cast a spell.",
+      "url": "https://play.unity.com/en/games/1e487e88-1290-4639-9562-490eca0f9a66/polyspell-v01"
+    },
+    {
+      "id": "dungball",
+      "name": "Dungball Domination",
+      "role": "Gameplay Programmer",
+      "line": "67th for Humor among 1,478 games.",
+      "url": "https://ldjam.com/events/ludum-dare/56/dungball-domination"
+    },
+    {
+      "id": "alien",
+      "name": "Knock Knock Alien Is Here",
+      "role": "Lead Programmer",
+      "line": "Made for a 20-second game jam.",
+      "url": "https://bestdtang.itch.io/knock-knock-alien-is-here"
+    },
+    {
+      "id": "inner-investor",
+      "name": "Inner Investor",
+      "role": "Project Lead",
+      "line": "A satire about money and emotions.",
+      "url": "https://play.unity.com/en/games/a0472e61-4ee9-45c1-a307-1ea9ac62a5e8/inner-investor"
+    },
+    {
+      "id": "melee",
+      "name": "Melee Combat System",
+      "role": "Solo project, animations from an asset pack",
+      "line": "Attacks you can interrupt.",
+      "url": "https://github.com/WeizhengLiang/melee-combat-system"
+    }
+  ]
+}
