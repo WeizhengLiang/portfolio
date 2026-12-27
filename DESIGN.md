@@ -124,12 +124,12 @@ The design rule `overused-font` rejects Lato. The owner chose Lato, so `scripts/
 
 The page is one column, at most 1120px wide, in this order: name, video, introduction, Experience, Projects, AI, Board games, More games, Contact. Without the video, the introduction follows the name. Only the bands are as wide as the window. A phone is at most 640px wide.
 
-- A large entry, in Experience or Projects, starts with its name, its line and its facts. Below them, the clip is on the left and the text on the right. On a phone, the clip is above the text.
+- A large entry, in Experience, Projects or AI, starts with its name, its line and its facts. Below them, the clip is on the left and the text on the right. On a phone, the clip is above the text.
 - The facts are one line with ` · ` between them, without their labels. When the line breaks, the dot stays at its end, so no line starts with a dot.
-- Without a clip, the lead of a large entry is as wide as the frame. "Engineering" and "Design" stand below it in two columns of equal width, and below each other on a phone. The award and the links follow.
+- Without a clip, the lead of a large entry is as wide as the frame. "Engineering" and "Design" stand below it in two columns of equal width, and below each other on a phone. One group alone keeps the left column. The award and the links follow.
 - The earlier jobs stand below the large entries of Experience, as a list with a thin line between them. The place and the dates stand at the right, and on a phone below the role. A job has no clip and no frame. It may have a line and links at its end.
 - Board games start with a note about all of them. The games stand below it in three columns, and in one on a phone.
-- The content of AI has the chart on the left and the text on the right. On a phone, the chart is above the text.
+- AI starts with its large entries. The frame with the chart follows. It has the chart on the left and the text on the right. On a phone, the chart is above the text.
 - More games are a grid with three columns, and two on a phone.
 - The content of a section starts 56px below its band and ends 112px above the next one. Large entries are 64px apart. On a phone, the distances are 32px, 72px and 40px.
 
@@ -143,7 +143,7 @@ The page is one column, at most 1120px wide, in this order: name, video, introdu
 
 ## Frames
 
-- Each large entry, and the content of AI, stands in its own frame: a line of 1px on all four sides, with square corners.
+- Each large entry, and the chart of AI with its text, stands in its own frame: a line of 1px on all four sides, with square corners.
 - A frame has 40px of space inside, 32px in a window up to 1000px wide, and 20px on a phone.
 - Nothing else has a frame, and no frame stands inside another one.
 

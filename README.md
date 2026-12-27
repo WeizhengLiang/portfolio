@@ -51,11 +51,11 @@ The opening video may have captions. Its button stands below it and never covers
 All text and links are in `src/data/projects.json`. The page shows each entry that you add.
 
 - `text` has the titles and labels. `about` in it has one line for the band of each section: the skill that the section shows.
-- An entry in `experience` or `projects` needs `id`, `name`, `line`, `facts` and `links`. `lead`, `engineering`, `design` and `award` are optional. `engineering` and `design` have one to three points each. The page shows the `value` of each fact, in one line. The `name` of a fact stays in the file.
+- An entry in `experience`, `projects` or the `projects` of `ai` needs `id`, `name`, `line`, `facts` and `links`. `lead`, `engineering`, `design` and `award` are optional. `engineering` and `design` have one to three points each. The page shows the `value` of each fact, in one line. The `name` of a fact stays in the file.
 - When the name of an entry is not the name of its game, such as the name of a studio, add `game`. The clip and `npm run todo` then use it.
 - A job in `earlier` needs `name`, `role`, `place` and `dates`. `line` and `links` are optional and stand below the role and the dates. A job has no clip.
 - `boardGames` has a `note` and `games`. Each game needs `id`, `name`, `role`, `line`, `change` and `alt`. `line` is the idea of the game, `change` says what the tests with players changed, and `alt` describes the picture.
-- `ai` has a `chart`, `points` and `links`. The value of a bar is a percentage from 0 to 100.
+- `ai` has `projects`, a `chart`, `points` and `links`. Its `projects` stand above the chart, each in its own frame. The value of a bar is a percentage from 0 to 100.
 - A game in `more` needs `id`, `name`, `role` and `line`. `url` is optional.
 - An entry or a job with Chinese text needs `"lang": "zh-Hans"`. The page marks only the Chinese parts with it.
 
@@ -69,7 +69,7 @@ When `npm run words` rejects a name, add it to `KNOWN` in `scripts/words.mjs`.
 | `src/data/projects.json` | All text, links, jobs and games |
 | `src/pages/index.astro` | The page |
 | `src/components/Section.astro` | One section with its band |
-| `src/components/Entry.astro` | One large entry in Experience or Projects, in its frame |
+| `src/components/Entry.astro` | One large entry in Experience, Projects or AI, in its frame |
 | `src/components/Clip.astro` | One clip, if it has a file, and the script that plays one video at a time |
 | `src/lib/media.mjs` | Which files a clip has |
 | `public/media/` | The videos and stills |

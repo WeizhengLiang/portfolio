@@ -62,6 +62,7 @@ const url = new URL(Astro.url.pathname, Astro.site)
         {data.projects.map(e => <Entry {...e} />)}
       </Section>
       <Section id="ai" title={text.ai} about={about.ai}>
+        {ai.projects.map(e => <Entry {...e} />)}
         <div class="frame beside">
           <figure class="chart">
             <figcaption>{ai.chart.name}</figcaption>

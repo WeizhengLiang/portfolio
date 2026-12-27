@@ -4,7 +4,7 @@ import { media } from '../src/lib/media.mjs'
 const folder = new URL('../public/', import.meta.url)
 const boardGames = data.boardGames.games
 let open = 0
-for (const clip of [data.reel, ...data.experience, ...data.projects, ...boardGames, ...data.more]) {
+for (const clip of [data.reel, ...data.experience, ...data.projects, ...data.ai.projects, ...boardGames, ...data.more]) {
   const { id, name, game = name } = clip, { video, still } = media(id, folder)
   const needs = [!video && !boardGames.includes(clip) && 'a video', !still && 'a still'].filter(Boolean)
   if (!needs.length) continue
