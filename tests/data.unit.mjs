@@ -8,6 +8,9 @@ const data = JSON.parse(readFileSync('src/data/projects.json', 'utf8'))
 const entries = [...data.experience, ...data.projects], boardGames = data.boardGames.games, clips = [data.reel, ...entries, ...boardGames, ...data.more]
 // A board game has only a still. Every other clip has a video too.
 const ends = clip => boardGames.includes(clip) ? ['jpg'] : ['mp4', 'jpg']
+// The page has a clip place only for a clip with a file. The board games show their pictures only when each one has one.
+const has = clip => ends(clip).some(end => existsSync(`public/media/${clip.id}.${end}`))
+const shown = clip => boardGames.includes(clip) ? boardGames.every(has) : has(clip)
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).trim().split('\n').filter(f => existsSync(f))
 
 test('each entry has the parts that the page needs, and one to three points in a group', () => {
@@ -18,7 +21,10 @@ test('each entry has the parts that the page needs, and one to three points in a
     assert.ok(named(e.facts, 'value') && named(e.links, 'url'), e.id)
     for (const points of [e.engineering, e.design]) if (points) assert.ok(named(points, 'text') && points.length <= 3, e.id)
   }
-  for (const job of data.earlier) assert.deepEqual(Object.keys(job), ['name', 'role', 'place', 'dates'], job.name)
+  for (const job of data.earlier) {
+    assert.deepEqual(Object.keys(job).filter(k => !['line', 'links', 'lang'].includes(k)), ['name', 'role', 'place', 'dates'], job.name)
+    if (job.links) assert.ok(named(job.links, 'url'), job.name)
+  }
 })
 test('the board games have a note, and each one has the parts that the page needs', () => {
   assert.deepEqual(Object.keys(data.boardGames), ['note', 'games']); assert.ok(data.boardGames.note)
@@ -36,15 +42,16 @@ test('the built page shows everything in the agreed order', () => {
   const html = built().replace(/<span lang="zh-Hans">(.*?)<\/span>/g, '$1')
   const { text, ai } = data, urls = data.links.map(l => l.url)
   const points = list => list.map(p => `<li><strong>${p.name}.</strong> ${p.text}</li>`), group = (label, list) => list ? [`>${label}<`, ...points(list)] : []
+  const clip = c => shown(c) ? [`data-clip="${c.id}"`] : []
   const entry = e => [
-    `data-clip="${e.id}"`, `>${e.name}<`, e.line, ...e.facts.flatMap(f => [`>${f.name}<`, `>${f.value}<`]), ...(e.lead ? [`>${e.lead}<`] : []),
+    ...clip(e), `>${e.name}<`, e.line, ...e.facts.flatMap(f => [`>${f.name}<`, `>${f.value}<`]), ...(e.lead ? [`>${e.lead}<`] : []),
     ...group(text.engineering, e.engineering), ...group(text.design, e.design), ...(e.award ? [`>${text.award}<`, e.award] : []), ...e.links.map(l => l.url)
   ]
-  const job = j => [`>${j.name}<`, j.role, j.place, j.dates]
-  const boardGame = g => [`data-clip="${g.id}"`, `>${g.name}</h3>`, `>${g.role}<`, `>${g.line}<`, `>${g.change}<`]
-  const more = p => [`data-clip="${p.id}"`, ...(p.url ? [p.url] : []), `>${p.name}<`, p.role, p.line]
+  const job = j => [`>${j.name}<`, j.role, j.place, j.dates, ...(j.line ? [`>${j.line}<`] : []), ...(j.links ?? []).map(l => l.url)]
+  const boardGame = g => [...clip(g), `>${g.name}</h3>`, `>${g.role}<`, `>${g.line}<`, `>${g.change}<`]
+  const more = p => [...clip(p), ...(p.url ? [p.url] : []), `>${p.name}<`, p.role, p.line]
   const parts = [
-    `>${data.name}<`, data.role, ...urls, 'data-clip="reel"', ...data.introduction,
+    `>${data.name}<`, data.role, ...urls, ...clip(data.reel), ...data.introduction,
     `>${text.experience}<`, ...data.experience.flatMap(entry), ...data.earlier.flatMap(job),
     `>${text.projects}<`, ...data.projects.flatMap(entry),
     `>${text.boardGames}<`, `>${data.boardGames.note}<`, ...boardGames.flatMap(boardGame),
@@ -57,7 +64,7 @@ test('the built page shows everything in the agreed order', () => {
     assert.ok(next > at, `"${part}" is missing or too early`)
     at = next
   }
-  assert.equal(html.match(/data-clip=/g).length, clips.length)
+  assert.deepEqual([...html.matchAll(/data-clip="(.*?)"/g)].map(m => m[1]), clips.filter(shown).map(c => c.id))
 })
 test('a part that an entry does not have leaves no label and no empty element', () => {
   const { text } = data, articles = built().split('<article').slice(1).map(a => a.split('</article>')[0])
@@ -65,8 +72,8 @@ test('a part that an entry does not have leaves no label and no empty element', 
   for (const [i, e] of entries.entries()) {
     const labels = { [text.engineering]: e.engineering, [text.design]: e.design, [text.award]: e.award }
     for (const [label, part] of Object.entries(labels)) assert.equal(articles[i].includes(`>${label}<`), Boolean(part), `${e.id}: ${label}`)
-    assert.doesNotMatch(articles[i], /<(p|ul|dl|h4)\b[^>]*>\s*<\/\1>/, e.id)
   }
+  assert.doesNotMatch(built(), /<(div|p|ul|dl|h4)\b[^>]*>\s*<\/\1>/)
 })
 test('all Chinese text on the page is marked as Chinese', () => {
   const html = built(), marked = /<(\w+)[^>]* lang="zh-Hans"[^>]*>[^<]*<\/\1>/g

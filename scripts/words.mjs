@@ -5,7 +5,7 @@ import { LocalLinter, Dialect } from 'harper.js'
 import { binary } from 'harper.js/binary'
 const MAX_WORDS = 32
 // Names and game words that the dictionary does not know.
-const KNOWN = 'Weizheng Liang USC TapTap Bilin Remfall PolySpell Dungball Cookin'.split(' ')
+const KNOWN = 'Weizheng Liang USC TapTap Bilin Remfall PolySpell Dungball Cookin Linghe Wudao Fengyun Vicon Iovine XR'.split(' ')
 const linter = new LocalLinter({ binary, dialect: Dialect.American })
 await linter.setup(); await linter.importWords(KNOWN)
 const rules = await linter.getLintConfig()
